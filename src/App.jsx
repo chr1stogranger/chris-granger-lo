@@ -1,8 +1,8 @@
 import { useState } from 'react'
 
 const LINKS = {
-  blueprint: 'https://blueprint.realstack.app?theme=dark',
-  pricepoint: 'https://blueprint.realstack.app?mode=pricepoint&theme=dark',
+  blueprint: 'https://blueprint.realstack.app',
+  pricepoint: 'https://blueprint.realstack.app?mode=pricepoint',
   calendly: 'https://calendly.com/chrisgranger',
   substack: 'https://chrisgranger.substack.com',
   apply: 'https://2179191.my1003app.com/952015/register',

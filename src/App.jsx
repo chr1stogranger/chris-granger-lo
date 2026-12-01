@@ -148,7 +148,7 @@ export default function App() {
             <a href={LINKS.calendly} target="_blank" rel="noopener noreferrer" className="btn btn-secondary btn-lg">Schedule a Call &rarr;</a>
           </div>
           <div className="hero-badges">
-            <div className="hero-chip"><div className="dot"></div>290+ Five-Star Reviews</div>
+            <div className="hero-chip"><div className="dot"></div>350+ Reviews</div>
             <div className="hero-chip"><div className="dot" style={{background:'var(--amber)'}}></div>Best Broker, Alameda</div>
             <div className="hero-chip"><div className="dot" style={{background:'var(--blue)'}}></div>1,000+ Loans Closed</div>
           </div>
@@ -216,11 +216,11 @@ export default function App() {
           <div className="section-header">
             <div className="label">Client Reviews</div>
             <div className="glow-line"></div>
-            <h2>290+ five-star reviews.</h2>
+            <h2>350+ reviews.</h2>
           </div>
           <div className="stats-row" style={{marginBottom:'48px'}}>
             <div><div className="stat-value">5.0</div><p>Rating</p></div>
-            <div><div className="stat-value">290+</div><p>Reviews</p></div>
+            <div><div className="stat-value">350+</div><p>Reviews</p></div>
             <div><div className="stat-value">100%</div><p>5-Star</p></div>
             <div><div className="stat-value">1K+</div><p>Clients</p></div>
           </div>
@@ -241,7 +241,7 @@ export default function App() {
             <div className="review-card"><div className="review-stars" role="img" aria-label="5 out of 5 stars"><span aria-hidden="true">★★★★★</span></div><p className="review-text">"Refinance analysis saved us $400/mo. Showed exactly when we'd break even. No one else came close."</p><div className="review-meta"><div className="review-avatar">OH</div><div><p className="review-author">Oakland Homeowner</p><p className="review-source">Yelp</p></div></div></div>
           </div>
           <div style={{textAlign:'center',marginTop:'32px',display:'flex',gap:'12px',justifyContent:'center',flexWrap:'wrap'}}>
-            <a href={LINKS.experience} target="_blank" rel="noopener noreferrer" className="btn btn-secondary">All 290+ reviews &rarr;</a>
+            <a href={LINKS.experience} target="_blank" rel="noopener noreferrer" className="btn btn-secondary">Experience.com &rarr;</a>
             <a href={LINKS.yelp} target="_blank" rel="noopener noreferrer" className="btn btn-secondary">Yelp &rarr;</a>
             <a href={LINKS.google} target="_blank" rel="noopener noreferrer" className="btn btn-secondary">Google &rarr;</a>
             <a href={LINKS.zillow} target="_blank" rel="noopener noreferrer" className="btn btn-secondary">Zillow &rarr;</a>

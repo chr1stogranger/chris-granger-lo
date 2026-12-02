@@ -140,8 +140,8 @@ function HelloToKeys({ applyUrl, callUrl }) {
 
               <li className="step">
                 <div className="tag"><span className="num">05</span><span className="when">First days in contract</span></div>
-                <h3>I shop 100+ lenders, then lock your rate.</h3>
-                <p className="body">As a broker I'm not tied to one bank. I price your loan across the wholesale market, pick the best fit with you, and lock it so the market can't move on you.</p>
+                <h3>We shop 100+ lenders, then lock your rate.</h3>
+                <p className="body">As brokers, we're not tied to one bank. We price your loan across the wholesale market, pick the best fit with you, and lock it so the market can't move on you.</p>
                 <ul className="pts"><li>Rate, cost and speed compared, not just rate</li><li>You see the options and you choose</li><li>Locked through closing</li></ul>
                 <div className="mc">
                   <div className="row"><span className="lbl">Your loan, priced across lenders</span><span className="lbl">Total cost</span></div>

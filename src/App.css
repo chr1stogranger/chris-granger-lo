@@ -119,6 +119,8 @@ textarea:focus-visible {
   cursor: pointer;
 }
 .nav a:hover { color: var(--text-primary); }
+/* Eleven links: below 1180px the row needs tighter spacing to stay on one line (it fits down to about 1055px) */
+@media (max-width: 1180px) { .nav a { padding: 6px 7px; } }
 .nav-cta {
   margin-left: 12px; padding: 7px 16px !important;
   border-radius: var(--radius-full) !important; color: #fff !important;

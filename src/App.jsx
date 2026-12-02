@@ -1,4 +1,5 @@
 import { useState } from 'react'
+import HelloToKeys from './HelloToKeys.jsx'
 
 const LINKS = {
   blueprint: 'https://blueprint.realstack.app',
@@ -100,6 +101,7 @@ export default function App() {
           <nav className="nav">
             <a href="#reviews" onClick={(e) => scrollTo('reviews', e)}>Reviews</a>
             <a href="#about" onClick={(e) => scrollTo('about', e)}>About</a>
+            <a href="#how" onClick={(e) => scrollTo('how', e)}>Process</a>
             <a href="#loans" onClick={(e) => scrollTo('loans', e)}>Programs</a>
             <a href="#highcost" onClick={(e) => scrollTo('highcost', e)}>Credits</a>
             <a href="#calculator" onClick={(e) => scrollTo('calculator', e)}>Calculator</a>
@@ -121,8 +123,8 @@ export default function App() {
         </div>
         {mobileMenuOpen && (
           <div id="mobile-menu" style={{background:'var(--bg-elevated)',borderBottom:'1px solid var(--border)',padding:'16px 24px',display:'flex',flexDirection:'column',gap:'12px'}}>
-            {['reviews','about','loans','highcost','calculator','pricepoint','newsletter','agents'].map(id => (
-              <a key={id} href={`#${id}`} onClick={(e) => scrollTo(id, e)} style={{color:'var(--text-secondary)',fontSize:'0.9rem',cursor:'pointer',textTransform:'capitalize'}}>{id === 'loans' ? 'Programs' : id === 'highcost' ? 'Credits' : id}</a>
+            {['reviews','about','how','loans','highcost','calculator','pricepoint','newsletter','agents'].map(id => (
+              <a key={id} href={`#${id}`} onClick={(e) => scrollTo(id, e)} style={{color:'var(--text-secondary)',fontSize:'0.9rem',cursor:'pointer',textTransform:'capitalize'}}>{id === 'loans' ? 'Programs' : id === 'highcost' ? 'Credits' : id === 'how' ? 'Process' : id}</a>
             ))}
             <a href="/learn/" style={{color:'var(--accent-light)',fontSize:'0.9rem'}}>Learn</a>
             <a href="#contact" onClick={(e) => { setMobileMenuOpen(false); scrollTo('contact', e); }} className="btn btn-accent" style={{marginTop:'8px',textAlign:'center'}}>Get Started</a>
@@ -287,6 +289,9 @@ export default function App() {
           </div>
         </div>
       </section>
+
+      {/* HOW IT WORKS: the pinned "hello to keys" film frame */}
+      <HelloToKeys applyUrl={LINKS.apply} callUrl={LINKS.calendly} />
 
       {/* LOAN PROGRAMS */}
       <section className="light-section" id="loans">
@@ -547,6 +552,7 @@ export default function App() {
               <h4>Navigation</h4>
               <ul className="footer-links">
                 <li><a href="/about/">About</a></li>
+                <li><a href="#how" onClick={(e) => scrollTo('how', e)} style={{cursor:'pointer'}}>How It Works</a></li>
                 <li><a href="#loans" onClick={(e) => scrollTo('loans', e)} style={{cursor:'pointer'}}>Loan Programs</a></li>
                 <li><a href="#calculator" onClick={(e) => scrollTo('calculator', e)} style={{cursor:'pointer'}}>Calculator</a></li>
                 <li><a href="#pricepoint" onClick={(e) => scrollTo('pricepoint', e)} style={{cursor:'pointer'}}>PricePoint</a></li>
@@ -592,6 +598,7 @@ export default function App() {
         href={LINKS.apply}
         target="_blank"
         rel="noopener noreferrer"
+        className="apply-fab"
         style={{
           position: 'fixed', bottom: 24, right: 24, zIndex: 1000,
           display: 'flex', alignItems: 'center', gap: 8,

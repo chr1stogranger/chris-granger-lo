@@ -142,9 +142,9 @@ export default function App() {
         </div>
         <div className="hero-grid"></div>
         <div className="container animate">
-          <div className="label" style={{marginBottom:'24px'}}>NMLS #952015 &middot; 8 States Licensed</div>
+          <div className="label" style={{marginBottom:'24px'}}>Mortgage Broker &middot; NMLS #952015</div>
           <h1>Your mortgage,<br/><span className="gradient">simplified.</span></h1>
-          <p className="subtitle">1,000+ loans closed. I built the tools that make every dollar visible, so you make the best decision on the biggest purchase of your life.</p>
+          <p className="subtitle">I built the tools that make every dollar visible, so you make the best decision on the biggest purchase of your life.</p>
           <div className="btn-group" style={{justifyContent:'center'}}>
             <a href="#calculator" onClick={(e) => scrollTo('calculator', e)} className="btn btn-shimmer btn-lg" style={{cursor:'pointer'}}>Build Your Blueprint</a>
             <a href={LINKS.calendly} target="_blank" rel="noopener noreferrer" className="btn btn-secondary btn-lg">Schedule a Call &rarr;</a>
@@ -152,7 +152,6 @@ export default function App() {
           <div className="hero-badges">
             <div className="hero-chip"><div className="dot"></div>300+ Five-Star Reviews</div>
             <div className="hero-chip"><div className="dot" style={{background:'var(--amber)'}}></div>Best Broker, Alameda</div>
-            <div className="hero-chip"><div className="dot" style={{background:'var(--blue)'}}></div>1,000+ Loans Closed</div>
           </div>
         </div>
       </section>
@@ -163,7 +162,7 @@ export default function App() {
           <div className="stats-row">
             <div><div className="stat-value">1,000+</div><p>Loans Closed</p></div>
             <div><div className="stat-value">14</div><p>Years</p></div>
-            <div><div className="stat-value">8</div><p>States</p></div>
+            <div><div className="stat-value">8</div><p>States Licensed</p></div>
             <div><div className="stat-value">5.0</div><p>Yelp Rating</p></div>
           </div>
         </div>
@@ -219,12 +218,6 @@ export default function App() {
             <div className="label">Client Reviews</div>
             <div className="glow-line"></div>
             <h2>300+ five-star reviews.</h2>
-          </div>
-          <div className="stats-row" style={{marginBottom:'48px'}}>
-            <div><div className="stat-value">5.0</div><p>Rating</p></div>
-            <div><div className="stat-value">300+</div><p>Five-Star Reviews</p></div>
-            <div><div className="stat-value">100%</div><p>5-Star</p></div>
-            <div><div className="stat-value">1K+</div><p>Clients</p></div>
           </div>
           <div className="review-featured-row">
             <div className="review-card featured"><div className="review-featured-label"><span aria-hidden="true">★</span> Featured Review</div><div className="review-stars" role="img" aria-label="5 out of 5 stars"><span aria-hidden="true">★★★★★</span></div><p className="review-text">"I was skeptical when my husband said 'you're going to love his spreadsheet.' I've never loved a spreadsheet in my life. But my skepticism was undeserved. Chris and his spreadsheet made home ownership feel achievable, and he's the reason I'm writing this as a brand new homeowner. He was kind, patient, and left nothing unexplained."</p><div className="review-meta"><div className="review-avatar">LZ</div><div><p className="review-author">Lauren Z.</p><p className="review-source">Google</p></div></div></div>

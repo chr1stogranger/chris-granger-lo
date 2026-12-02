@@ -1,4 +1,4 @@
-import { useState } from 'react'
+import { useEffect, useState } from 'react'
 import HelloToKeys from './HelloToKeys.jsx'
 
 const LINKS = {
@@ -61,6 +61,21 @@ export default function App() {
     } catch { setFormStatus('error') }
     setTimeout(() => setFormStatus(null), 8000)
   }
+
+  // The agent and loan-program cards light up under the cursor: one listener tells the
+  // hovered card where the pointer is (--px / --py), and App.css draws the glow there.
+  useEffect(() => {
+    if (!window.matchMedia('(hover: hover)').matches) return
+    const onMove = (e) => {
+      const card = e.target.closest && e.target.closest('.feature-card, .program-card')
+      if (!card) return
+      const r = card.getBoundingClientRect()
+      card.style.setProperty('--px', `${Math.round(e.clientX - r.left)}px`)
+      card.style.setProperty('--py', `${Math.round(e.clientY - r.top)}px`)
+    }
+    document.addEventListener('pointermove', onMove, { passive: true })
+    return () => document.removeEventListener('pointermove', onMove)
+  }, [])
 
   const scrollTo = (id, e) => {
     if (e) e.preventDefault()
@@ -133,6 +148,8 @@ export default function App() {
       </header>
       <main id="main">
 
+      {/* FIRST SCREEN: the hero and the stats box fill one screen together, so the film frame starts on the next */}
+      <div className="first-screen">
       {/* HERO */}
       <section className="hero" id="hero">
         <div className="hero-aurora">
@@ -167,6 +184,7 @@ export default function App() {
           </div>
         </div>
       </section>
+      </div>
 
       {/* HOW IT WORKS: the pinned "hello to keys" film frame */}
       <HelloToKeys applyUrl={LINKS.apply} callUrl={LINKS.calendly} />
@@ -324,8 +342,8 @@ export default function App() {
           <h2 style={{fontSize:'2.4rem',margin:'16px 0'}}>Think you know<br/>Bay Area prices?</h2>
           <p style={{color:'var(--text-secondary)',maxWidth:'460px',margin:'0 auto 48px'}}>Real homes. Real MLS data. Guess the price. Compete on leaderboards.</p>
         </div>
-        <div className="embed-placeholder">
-          <iframe src={LINKS.pricepoint} title="PricePoint" allow="clipboard-write" loading="lazy" />
+        <div className="embed-placeholder embed-pricepoint">
+          <iframe src={LINKS.pricepoint} title="PricePoint" allow="clipboard-write" loading="lazy" className="embed-pricepoint-frame" />
         </div>
       </section>
 
@@ -408,7 +426,7 @@ export default function App() {
               </div>
               <div className="contact-card">
                 <h3>Rather talk first?</h3>
-                <p style={{marginBottom:'14px'}}>15-min discovery or 30-min deep dive.</p>
+                <p style={{marginBottom:'14px'}}>15-min discovery, 30-min deep dive, or a full hour.</p>
                 <a href={LINKS.calendly} target="_blank" rel="noopener noreferrer" className="btn btn-primary btn-lg" style={{width:'100%'}}>Book a Call &rarr;</a>
               </div>
               <div className="contact-card">

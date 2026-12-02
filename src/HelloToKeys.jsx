@@ -108,7 +108,7 @@ function HelloToKeys({ applyUrl, callUrl }) {
               <li className="step">
                 <div className="tag"><span className="num">03</span><span className="when">1 to 2 days</span></div>
                 <h3>A pre-approval that means something.</h3>
-                <p className="body">I review your income, assets and credit before I write the letter, so nothing surprises you once you're in contract. Listing agents know my letters hold up.</p>
+                <p className="body">We review your income, assets and credit before we write the letter, so nothing surprises you once you're in contract. Listing agents know our letters hold up.</p>
                 <ul className="pts"><li>Documents reviewed up front, not after the offer</li><li>Programs matched to you, first-time buyer to jumbo</li><li>Self-employed and complicated income welcome</li></ul>
                 <div className="mc">
                   <span className="lbl">Reviewed before the letter goes out</span>

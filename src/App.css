@@ -177,8 +177,12 @@ textarea:focus-visible {
 }
 .label::before { content: ''; width: 5px; height: 5px; border-radius: 50%; background: var(--accent); }
 
-/* Sized to its content (not 100vh) so the stats box and the next section
-   show on the first screen. */
+/* The hero and the stats box fill the first screen together, so the film frame
+   below starts on a screen of its own. Capped for very tall windows. */
+.first-screen { display: flex; flex-direction: column; min-height: min(100vh, 1500px); }
+@supports (height: 100svh) { .first-screen { min-height: min(100svh, 1500px); } }
+.first-screen .hero { flex: 1 0 auto; }
+.first-screen .stats-strip { padding-bottom: clamp(8px, 3vh, 36px); }
 .hero {
   display: flex; align-items: center;
   position: relative; overflow: hidden; padding: 112px 0 48px;
@@ -223,6 +227,24 @@ textarea:focus-visible {
   border-radius: var(--radius-full); font-weight: 500; box-shadow: var(--shadow-card);
 }
 .hero-chip .dot { width: 6px; height: 6px; border-radius: 50%; background: var(--green); }
+/* On a desktop the hero grows with the window (width and height), so a big screen is filled, not just padded */
+@media (min-width: 1025px) {
+  .hero .container { max-width: min(1100px, 92vw); }
+  .hero h1 { font-size: clamp(4.8rem, min(6.4vw, 10.5vh), 7.25rem); margin-bottom: clamp(24px, 3vh, 40px); }
+  .hero .subtitle { font-size: clamp(1.15rem, min(1.3vw, 2.1vh), 1.4rem); max-width: 34em; margin-bottom: clamp(32px, 4vh, 52px); }
+  .hero-badges { margin-top: clamp(32px, 4.5vh, 60px); }
+}
+/* Big, tall windows: the whole hero block (label, headline, buttons, chips) is drawn larger, so the
+   first screen reads as zoomed in, not as a small block in a lot of air. Steps, because CSS can't
+   divide one length by another everywhere yet. */
+@media (min-width: 1500px) and (min-height: 1000px) { .hero .container { zoom: 1.15; } }
+@media (min-width: 1600px) and (min-height: 1250px) { .hero .container { zoom: 1.3; } }
+/* Short desktop windows: tighter padding, so the stats box still lands on the first screen */
+@media (min-width: 1025px) and (max-height: 780px) {
+  .hero { padding: 88px 0 24px; }
+  .hero h1 { font-size: clamp(4rem, min(6.4vw, 10.5vh), 7.25rem); }
+  .hero-badges { margin-top: 24px; }
+}
 
 /* The pastel answer box */
 .stats-strip { padding: 0 0 8px; }
@@ -274,20 +296,50 @@ textarea:focus-visible {
 .feature-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
 .feature-card {
   background: var(--bg-card); border: 1px solid var(--border); border-radius: var(--radius-lg);
-  padding: 28px; transition: all 0.3s ease; position: relative; overflow: hidden; box-shadow: var(--shadow-card);
+  padding: 28px; position: relative; overflow: hidden; box-shadow: var(--shadow-card);
 }
 .feature-card::before {
   content: ''; position: absolute; top: 0; left: 0; right: 0; height: 1px;
   background: linear-gradient(90deg, transparent, var(--accent), transparent);
   opacity: 0; transition: opacity 0.3s ease;
 }
-.feature-card:hover { border-color: var(--border-hover); background: var(--bg-card-hover); transform: translateY(-2px); }
 .feature-card:hover::before { opacity: 1; }
 .feature-card .icon {
   margin-bottom: 16px;
   width: 40px; height: 40px; display: flex; align-items: center;
   justify-content: center; border-radius: 10px; border: 1px solid var(--border);
   background: var(--bg-elevated);
+}
+
+/* Cards that answer the pointer (For Agents, Loan Programs): the card lifts off the page,
+   a soft light follows the cursor (--px / --py, set in App.jsx), the icon pops and the tags rise. */
+.feature-card, .program-card {
+  position: relative; overflow: hidden; isolation: isolate;
+  transition: transform .45s cubic-bezier(.16,1,.3,1), box-shadow .45s cubic-bezier(.16,1,.3,1), border-color .25s ease, background-color .25s ease;
+}
+.feature-card::after, .program-card::after {
+  content: ''; position: absolute; inset: 0; z-index: -1; pointer-events: none; opacity: 0; transition: opacity .35s ease;
+  background: radial-gradient(280px circle at var(--px, 50%) var(--py, 0%), rgba(59,107,245,.14), rgba(19,165,165,.06) 45%, transparent 70%);
+}
+.feature-card .icon, .program-card h3 svg, .program-tag {
+  transition: transform .45s cubic-bezier(.34,1.56,.64,1), background-color .25s ease, border-color .25s ease, color .25s ease, box-shadow .3s ease;
+}
+@media (hover: hover) {
+  .feature-card:hover, .program-card:hover {
+    transform: translateY(-6px) scale(1.015); border-color: rgba(59,107,245,.55);
+    box-shadow: 0 0 0 1px rgba(59,107,245,.3), 0 24px 46px -20px rgba(11,37,69,.3), 0 8px 16px -8px rgba(59,107,245,.2);
+  }
+  .feature-card:hover::after, .program-card:hover::after { opacity: 1; }
+  .feature-card:active, .program-card:active { transform: translateY(-2px) scale(1.005); }
+  .feature-card:hover .icon {
+    transform: translateY(-2px) scale(1.12) rotate(-6deg); color: #fff;
+    background: var(--accent); border-color: var(--accent); box-shadow: 0 10px 18px -8px rgba(59,107,245,.7);
+  }
+  .feature-card:hover h3, .program-card:hover h3 { color: var(--accent-deep); }
+  .program-card:hover h3 svg { transform: scale(1.22) rotate(-8deg); color: var(--accent); }
+  .program-card:hover .program-tag { transform: translateY(-3px); border-color: rgba(59,107,245,.4); color: var(--accent-deep); }
+  .program-card:hover .program-tag:nth-child(2) { transition-delay: .05s; }
+  .program-card:hover .program-tag:nth-child(3) { transition-delay: .1s; }
 }
 .feature-card h3 { font-size: 0.95rem; font-weight: 700; margin-bottom: 8px; letter-spacing: -0.01em; }
 .feature-card p { font-size: 0.82rem; color: var(--text-muted); line-height: 1.6; }
@@ -327,9 +379,8 @@ textarea:focus-visible {
 .program-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px; }
 .program-card {
   background: var(--bg-offwhite); border: 1px solid var(--border-light);
-  border-radius: var(--radius-lg); padding: 28px; transition: all 0.25s ease;
+  border-radius: var(--radius-lg); padding: 28px;
 }
-.program-card:hover { border-color: var(--accent); box-shadow: 0 0 0 1px var(--accent), 0 4px 20px rgba(59,107,245,0.12); transform: translateY(-1px); }
 .program-card h3 { font-size: 0.95rem; font-weight: 700; margin-bottom: 6px; display: flex; align-items: center; gap: 8px; color: var(--text-dark); letter-spacing: -0.01em; }
 .program-card p { font-size: 0.82rem; color: var(--text-dark-secondary); margin-bottom: 12px; line-height: 1.55; }
 .program-tag { font-family: var(--mono); font-size: 0.62rem; color: var(--text-dark-secondary); background: #fff; border: 1px solid var(--border-light); padding: 3px 8px; border-radius: var(--radius-full); display: inline-block; margin-right: 4px; margin-bottom: 4px; }
@@ -396,6 +447,10 @@ textarea:focus-visible {
 /* Blueprint embed: 900px window showing the app at 75% (frame is 4/3 of the box) */
 .embed-placeholder.embed-blueprint { height: 900px; }
 .embed-placeholder .embed-blueprint-frame { width: 133.33%; height: 133.33%; transform: scale(0.75); transform-origin: top left; border: none; }
+/* PricePoint embed: the same 75% view in an 820px window, so the whole game card
+   (photo, map, guess, address, remarks) fits without scrolling inside the frame */
+.embed-placeholder.embed-pricepoint { height: 820px; }
+.embed-placeholder .embed-pricepoint-frame { width: 133.33%; height: 133.33%; transform: scale(0.75); transform-origin: top left; border: none; }
 
 .about-grid-v3 { display: grid; grid-template-columns: 1fr 1.5fr; gap: 60px; align-items: center; }
 
@@ -443,6 +498,9 @@ textarea:focus-visible {
      a viewport-sized window is enough to show it works. */
   .embed-placeholder.embed-blueprint { height: 70vh; }
   .embed-placeholder .embed-blueprint-frame { height: 93.33vh; }
+  /* PricePoint on a phone: the app's own phone layout at full size */
+  .embed-placeholder.embed-pricepoint { height: auto; }
+  .embed-placeholder .embed-pricepoint-frame { width: 100%; height: 500px; transform: none; }
 }
 
 

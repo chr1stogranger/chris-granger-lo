@@ -167,6 +167,19 @@ html.htk-pinned .apply-fab{transform:translateY(160%) !important;pointer-events:
   .htk.armed .cap{left:calc(var(--panel-w) + 44px);right:60px}
   .htk .moon{right:7%}
 }
+/* Bigger windows: the frame grows with the window (nearly edge to edge, up to 1240px tall)
+   instead of stopping at laptop size, and on the largest the step card is drawn bigger too.
+   zoom sits on the card, not on .panels, so --panel-w still means what the scene's offsets expect. */
+@media (min-width:1300px) and (min-height:700px){
+  .htk .wrap{max-width:1760px}
+  .htk{--stage-h:min(calc(var(--vh) - 24px),1240px)}
+}
+@media (min-width:1500px) and (min-height:940px){
+  .htk{--panel-w:min(480px,30%)}
+  .htk.armed .panels{margin-left:28px}
+  .htk.armed .step{zoom:1.12}
+  .htk.armed .rail{max-width:720px}
+}
 @media (min-width:900px) and (max-height:640px){
   .htk.armed .pts{display:none}
 }

@@ -240,7 +240,7 @@ export default function App() {
         <div className="container">
           <div className="about-grid-v3">
             <div style={{aspectRatio:'1',borderRadius:'var(--radius-xl)',background:'var(--bg-card)',border:'1px solid var(--border)',display:'flex',alignItems:'center',justifyContent:'center',overflow:'hidden'}}>
-              <img src="/headshot.jpg" width="667" height="1000" alt="Chris Granger, mortgage broker" style={{width:'100%',height:'100%',objectFit:'cover'}} onError={(e)=>{e.currentTarget.outerHTML='<svg width=\"80\" height=\"80\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"%23737373\" stroke-width=\"1\"><path d=\"M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2\"/><circle cx=\"12\" cy=\"7\" r=\"4\"/></svg>'}} />
+              <img src="/headshot.jpg" width="667" height="1000" alt="Chris Granger, mortgage broker" style={{width:'100%',height:'100%',objectFit:'cover',objectPosition:'center 24%'}} onError={(e)=>{e.currentTarget.outerHTML='<svg width=\"80\" height=\"80\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"%23737373\" stroke-width=\"1\"><path d=\"M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2\"/><circle cx=\"12\" cy=\"7\" r=\"4\"/></svg>'}} />
             </div>
             <div>
               <div className="label">About</div>

@@ -99,9 +99,9 @@ export default function App() {
             <span className="logo-sub">Mortgage</span>
           </a>
           <nav className="nav">
+            <a href="#how" onClick={(e) => scrollTo('how', e)}>Process</a>
             <a href="#reviews" onClick={(e) => scrollTo('reviews', e)}>Reviews</a>
             <a href="#about" onClick={(e) => scrollTo('about', e)}>About</a>
-            <a href="#how" onClick={(e) => scrollTo('how', e)}>Process</a>
             <a href="#loans" onClick={(e) => scrollTo('loans', e)}>Programs</a>
             <a href="#highcost" onClick={(e) => scrollTo('highcost', e)}>Credits</a>
             <a href="#calculator" onClick={(e) => scrollTo('calculator', e)}>Calculator</a>
@@ -123,7 +123,7 @@ export default function App() {
         </div>
         {mobileMenuOpen && (
           <div id="mobile-menu" style={{background:'var(--bg-elevated)',borderBottom:'1px solid var(--border)',padding:'16px 24px',display:'flex',flexDirection:'column',gap:'12px'}}>
-            {['reviews','about','how','loans','highcost','calculator','pricepoint','newsletter','agents'].map(id => (
+            {['how','reviews','about','loans','highcost','calculator','pricepoint','newsletter','agents'].map(id => (
               <a key={id} href={`#${id}`} onClick={(e) => scrollTo(id, e)} style={{color:'var(--text-secondary)',fontSize:'0.9rem',cursor:'pointer',textTransform:'capitalize'}}>{id === 'loans' ? 'Programs' : id === 'highcost' ? 'Credits' : id === 'how' ? 'Process' : id}</a>
             ))}
             <a href="/learn/" style={{color:'var(--accent-light)',fontSize:'0.9rem'}}>Learn</a>
@@ -168,48 +168,8 @@ export default function App() {
         </div>
       </section>
 
-      {/* BENTO */}
-      <section className="section">
-        <div className="container">
-          <div className="section-header">
-            <div className="label">Why work with me</div>
-            <div className="glow-line"></div>
-            <h2>The mortgage process,<br/>fixed.</h2>
-            <p>I heard from hundreds of clients that the process was broken. So I built the tools to make it simple.</p>
-          </div>
-          <div className="bento">
-            <div className="bento-item span-2">
-              <div className="bento-icon" style={{background:'rgba(59,107,245,0.08)'}}><Icons.Blueprint /></div>
-              <h3>Mortgage Blueprint</h3>
-              <p>My signature tool: a supercharged calculator that maps out every dollar of your loan. Payment breakdown, tax savings, amortization, investment analysis, and side-by-side comparisons. No other broker gives you this.</p>
-              <a href="#calculator" onClick={(e) => scrollTo('calculator', e)} className="card-link" style={{cursor:'pointer'}}>Open the Blueprint &rarr;</a>
-            </div>
-            <div className="bento-item">
-              <div className="bento-icon" style={{background:'rgba(56,198,198,0.08)'}}><Icons.Target /></div>
-              <h3>Full Transparency</h3>
-              <p>Every fee, every cost, every dollar, matching your official Loan Estimate. No surprises at closing.</p>
-            </div>
-            <div className="bento-item">
-              <div className="bento-icon" style={{background:'rgba(18,161,80,0.08)'}}><Icons.Users /></div>
-              <h3>100+ Lenders</h3>
-              <p>As a broker, I shop your loan across the whole wholesale market. Banks offer one product. I offer the best one.</p>
-            </div>
-            <div className="bento-item">
-              <div className="bento-icon" style={{background:'rgba(217,138,11,0.08)'}}><Icons.Star /></div>
-              <h3>PricePoint</h3>
-              <p>A game that tests your real estate instincts with real MLS data. City leaderboards. Built for fun.</p>
-              <a href="#pricepoint" onClick={(e) => scrollTo('pricepoint', e)} className="card-link" style={{cursor:'pointer'}}>Play now &rarr;</a>
-            </div>
-            <div className="bento-item">
-              <div className="bento-icon" style={{background:'rgba(139,123,240,0.08)'}}><Icons.Mail /></div>
-              <h3>Three Point Thursday</h3>
-              <p>Weekly newsletter: rates, market data, and strategies. Hundreds of Bay Area professionals read it every Thursday.</p>
-              <a href="#newsletter" onClick={(e) => scrollTo('newsletter', e)} className="card-link" style={{cursor:'pointer'}}>Subscribe &rarr;</a>
-            </div>
-          </div>
-        </div>
-      </section>
-
+      {/* HOW IT WORKS: the pinned "hello to keys" film frame */}
+      <HelloToKeys applyUrl={LINKS.apply} callUrl={LINKS.calendly} />
 
       {/* FULL REVIEWS */}
       <section className="section" id="reviews">
@@ -282,9 +242,6 @@ export default function App() {
           </div>
         </div>
       </section>
-
-      {/* HOW IT WORKS: the pinned "hello to keys" film frame */}
-      <HelloToKeys applyUrl={LINKS.apply} callUrl={LINKS.calendly} />
 
       {/* LOAN PROGRAMS */}
       <section className="light-section" id="loans">

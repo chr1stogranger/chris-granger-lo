@@ -1,0 +1,165 @@
+/* Find the right loan: first-time buyer block + seven program cards, each with a looping picture */
+
+/* ---------- First-time buyer block ---------- */
+.fthb {
+  position: relative; isolation: isolate; overflow: hidden; margin-bottom: 16px;
+  padding: 44px; border-radius: 32px; color: #fff;
+  background: linear-gradient(140deg, #0B1B4D 0%, #14297A 50%, #1E3FB8 100%);
+  box-shadow: 0 30px 60px -32px rgba(11,27,77,0.7), inset 0 1px 0 rgba(255,255,255,0.14);
+}
+.fthb-glow { position: absolute; z-index: -1; border-radius: 50%; filter: blur(90px); animation: aurora 18s ease-in-out infinite; }
+.fthb-glow-a { width: 480px; height: 480px; left: -160px; top: -240px; background: #10D0B7; opacity: 0.32; }
+.fthb-glow-b { width: 520px; height: 520px; right: -180px; bottom: -280px; background: #8B6CF6; opacity: 0.42; animation-direction: reverse; animation-duration: 23s; }
+.fthb-head { display: flex; justify-content: space-between; align-items: flex-end; gap: 28px; flex-wrap: wrap; margin-bottom: 30px; }
+.fthb-eyebrow { display: inline-flex; align-items: center; gap: 8px; font-family: var(--mono); font-size: 0.66rem; font-weight: 600; text-transform: uppercase; letter-spacing: 2.2px; padding: 6px 14px; border-radius: var(--radius-full); background: rgba(255,255,255,0.12); border: 1px solid rgba(255,255,255,0.22); margin-bottom: 16px; }
+.fthb-eyebrow::before { content: ''; width: 6px; height: 6px; border-radius: 50%; background: #34E3B0; }
+.fthb h3 { font-size: clamp(1.7rem, 3.4vw, 2.5rem); font-weight: 800; letter-spacing: -0.04em; line-height: 1.05; color: #fff; margin-bottom: 10px; }
+.fthb .fthb-head p { color: rgba(255,255,255,0.82); font-size: 1rem; line-height: 1.6; max-width: 520px; }
+.fthb-tags { display: flex; gap: 8px; flex-wrap: wrap; }
+.fthb-tags span { font-family: var(--mono); font-size: 0.64rem; letter-spacing: 0.5px; padding: 6px 12px; border-radius: var(--radius-full); background: rgba(255,255,255,0.1); border: 1px solid rgba(255,255,255,0.2); color: #fff; }
+.fthb-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+.fthb-card {
+  display: flex; flex-direction: column; padding: 26px; border-radius: 24px; scroll-margin-top: 96px;
+  background: rgba(255,255,255,0.07); border: 1px solid rgba(255,255,255,0.14);
+  backdrop-filter: blur(6px); -webkit-backdrop-filter: blur(6px);
+  transition: transform 0.5s cubic-bezier(0.16, 1, 0.3, 1), background 0.3s ease, border-color 0.3s ease;
+}
+.fthb-card:hover { transform: translateY(-4px); background: rgba(255,255,255,0.11); border-color: rgba(255,255,255,0.3); }
+.fthb-art { height: 150px; border-radius: 18px; margin-bottom: 20px; background: rgba(255,255,255,0.07); border: 1px solid rgba(255,255,255,0.1); display: flex; align-items: center; justify-content: center; }
+.fthb-art svg { height: 86%; width: auto; overflow: visible; }
+.fthb-kicker { font-family: var(--mono); font-size: 0.62rem; font-weight: 600; text-transform: uppercase; letter-spacing: 2px; color: #7EF0D0; margin-bottom: 8px; }
+.fthb-card h4 { font-size: 1.35rem; font-weight: 800; letter-spacing: -0.03em; color: #fff; margin-bottom: 10px; line-height: 1.2; }
+.fthb .fthb-card p { color: rgba(255,255,255,0.8); font-size: 0.92rem; line-height: 1.65; margin-bottom: 20px; }
+.fthb-card p strong { color: #fff; }
+.fthb-stats { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 22px; flex: 1; align-content: start; }
+.fthb-stats div { padding: 14px; border-radius: 14px; background: rgba(255,255,255,0.08); border: 1px solid rgba(255,255,255,0.1); }
+.fthb-stats strong { display: block; font-family: var(--mono); font-size: 1.15rem; font-weight: 700; color: #fff; }
+.fthb-stats span { display: block; font-size: 0.76rem; color: rgba(255,255,255,0.7); margin-top: 3px; line-height: 1.4; }
+.fthb-actions { display: flex; gap: 10px; flex-wrap: wrap; }
+.fthb-btn { padding: 12px 22px; border-radius: var(--radius-full); font-weight: 700; font-size: 0.88rem; text-decoration: none; color: #fff; border: 1px solid rgba(255,255,255,0.35); cursor: pointer; transition: transform 0.3s cubic-bezier(0.16, 1, 0.3, 1), background 0.3s ease, box-shadow 0.3s ease; }
+.fthb-btn:hover { transform: translateY(-2px); background: rgba(255,255,255,0.12); color: #fff; }
+.fthb-btn-solid { background: #fff; color: #14297A; border-color: #fff; }
+.fthb-btn-solid:hover { background: #fff; color: #14297A; box-shadow: 0 12px 24px -12px rgba(0,0,0,0.55); }
+
+/* ---------- Program cards ---------- */
+.loan-grid { display: grid; grid-template-columns: repeat(12, 1fr); gap: 16px; }
+.loan-card {
+  grid-column: span 3; display: flex; flex-direction: column; padding: 18px 18px 22px; border-radius: 24px;
+  background: #fff; border: 1px solid var(--border); box-shadow: var(--shadow-card);
+  transition: transform 0.5s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.4s ease, border-color 0.3s ease;
+}
+.loan-card:nth-child(-n+3) { grid-column: span 4; }
+.loan-card:hover { transform: translateY(-6px); border-color: var(--la-c, var(--accent)); box-shadow: 0 26px 44px -28px var(--la-c, var(--accent)); }
+.loan-art { height: 132px; border-radius: 16px; margin-bottom: 18px; display: flex; align-items: center; justify-content: center; background: var(--la-bg, #EEF3FF); overflow: hidden; }
+.loan-art svg { height: 88%; width: auto; overflow: visible; }
+.loan-card h3 { font-size: 1.15rem; font-weight: 800; letter-spacing: -0.02em; color: var(--text-dark); margin-bottom: 6px; }
+.loan-card p { font-size: 0.86rem; color: var(--text-dark-secondary); line-height: 1.55; margin-bottom: 14px; flex: 1; }
+.loan-tags { display: flex; flex-wrap: wrap; gap: 5px; }
+
+.loan-conventional { --la-c: #3B6BF5; --la-bg: #EAF0FF; }
+.loan-jumbo        { --la-c: #6748D8; --la-bg: #F0ECFF; }
+.loan-fha          { --la-c: #E08A1E; --la-bg: #FFF4E3; }
+.loan-va           { --la-c: #2B4FCE; --la-bg: #E8EEFF; }
+.loan-refinance    { --la-c: #0FA896; --la-bg: #E2F8F4; }
+.loan-investment   { --la-c: #12A150; --la-bg: #E6F7EC; }
+.loan-nonqm        { --la-c: #8B6CF6; --la-bg: #F1EDFF; }
+.fthb-art { --la-c: #7EF0D0; }
+
+/* ---------- The pictures ---------- */
+.la svg * { fill: none; stroke: var(--la-c); stroke-width: 2.5; stroke-linecap: round; stroke-linejoin: round; vector-effect: non-scaling-stroke; transform-box: fill-box; }
+.la .la-grid path, .la .la-ground { stroke-opacity: 0.25; stroke-width: 1.5; }
+
+/* Conventional: the line draws, holds, then starts again */
+.la-conventional .la-area { fill: var(--la-c); fill-opacity: 0.12; stroke: none; animation: laFade 4.2s ease-in-out infinite; }
+.la-conventional .la-draw { stroke-width: 3.5; stroke-dasharray: 100; animation: laDraw 4.2s cubic-bezier(0.65, 0, 0.35, 1) infinite; }
+.la-conventional .la-dot { fill: var(--la-c); stroke: #fff; stroke-width: 2; }
+.la-ping { animation: laPing 4.2s ease-out infinite; transform-origin: center; }
+@keyframes laDraw { 0% { stroke-dashoffset: 100; } 55%, 100% { stroke-dashoffset: 0; } }
+@keyframes laFade { 0%, 30% { opacity: 0; } 60%, 100% { opacity: 1; } }
+@keyframes laPing { 0%, 50% { transform: scale(0); } 62% { transform: scale(1.7); } 74%, 100% { transform: scale(1); } }
+
+/* Jumbo: towers rise one after another */
+.la-jumbo .la-tower { transform-origin: 50% 100%; animation: laRise 3.6s cubic-bezier(0.34, 1.4, 0.64, 1) infinite; }
+.la-jumbo .la-tower rect { fill: var(--la-c); fill-opacity: 0.16; }
+.la-jumbo .la-window { stroke: var(--la-c); stroke-opacity: 0.55; stroke-width: 2; stroke-dasharray: 3 5; }
+@keyframes laRise { 0% { transform: scaleY(0.12); } 38%, 78% { transform: scaleY(1); } 100% { transform: scaleY(0.12); } }
+
+/* FHA: the door swings open and the light comes on */
+.la-fha .la-house { fill: #fff; fill-opacity: 0.55; }
+.la-fha .la-light { fill: #FFC857; stroke: none; animation: laGlow 4s ease-in-out infinite; }
+.la-fha .la-door { fill: var(--la-c); stroke: none; transform-origin: 0 50%; animation: laDoor 4s cubic-bezier(0.65, 0, 0.35, 1) infinite; }
+.la-fha .la-knob { fill: #fff; stroke: none; animation: laKnob 4s ease-in-out infinite; }
+.la-fha .la-rays path { stroke: #FFB020; animation: laRays 4s ease-in-out infinite; transform-origin: 50% 100%; }
+@keyframes laDoor { 0%, 18% { transform: scaleX(1); } 45%, 78% { transform: scaleX(0.22); } 100% { transform: scaleX(1); } }
+@keyframes laGlow { 0%, 18% { opacity: 0.15; } 45%, 78% { opacity: 1; } 100% { opacity: 0.15; } }
+@keyframes laKnob { 0%, 20% { opacity: 1; } 35%, 85% { opacity: 0; } 100% { opacity: 1; } }
+@keyframes laRays { 0%, 30% { opacity: 0; transform: scale(0.6); } 50%, 76% { opacity: 1; transform: scale(1); } 100% { opacity: 0; transform: scale(0.6); } }
+
+/* VA: rings go out from the star while stripes flow behind it */
+.la-va .la-stripes path { stroke-opacity: 0.3; stroke-width: 6; stroke-dasharray: 18 10; animation: laFlow 3s linear infinite; }
+.la-va .la-stripes path:nth-child(2) { stroke: #E5484D; stroke-opacity: 0.35; animation-duration: 3.8s; }
+.la-va .la-medal { fill: var(--la-bg, #E8EEFF); stroke-width: 3; }
+.la-va .la-star { fill: var(--la-c); stroke: none; transform-origin: center; animation: laStar 3.2s ease-in-out infinite; }
+.la-va .la-ring { transform-origin: center; animation: laRing 3.2s ease-out infinite; }
+.la-va .la-ring-2 { animation-delay: 1.6s; }
+@keyframes laFlow { to { stroke-dashoffset: -28; } }
+@keyframes laStar { 0%, 100% { transform: scale(1) rotate(0deg); } 50% { transform: scale(1.18) rotate(72deg); } }
+@keyframes laRing { 0% { transform: scale(1); opacity: 0.7; } 100% { transform: scale(2.3); opacity: 0; } }
+
+/* Refinance: the arrows turn, the percent sign drops */
+.la-refinance .la-spin { transform-origin: center; transform-box: view-box; transform-origin: 100px 55px; animation: laSpin 5s cubic-bezier(0.65, 0, 0.35, 1) infinite; }
+.la-refinance .la-arc { stroke-width: 4; }
+.la-refinance .la-arrowhead { fill: var(--la-c); stroke-width: 1.5; }
+.la-refinance .la-pct { font: 800 26px var(--font); fill: var(--la-c); stroke: none; }
+.la-refinance .la-drop { animation: laDrop 2.5s ease-in-out infinite; }
+.la-refinance .la-down { stroke-width: 3; }
+@keyframes laSpin { 0% { transform: rotate(0deg); } 100% { transform: rotate(360deg); } }
+@keyframes laDrop { 0%, 100% { transform: translateY(-5px); } 50% { transform: translateY(5px); } }
+
+/* Investment: bars climb, coins land on the stack */
+.la-investment .la-bar { fill: var(--la-c); fill-opacity: 0.2; transform-origin: 50% 100%; animation: laRise 3.4s cubic-bezier(0.34, 1.4, 0.64, 1) infinite; }
+.la-investment .la-coin ellipse { fill: #FFD66B; stroke: #C98A00; stroke-width: 2; }
+.la-investment .la-coin { animation: laCoin 3.4s cubic-bezier(0.34, 1.3, 0.64, 1) infinite; }
+@keyframes laCoin { 0% { transform: translateY(-70px); opacity: 0; } 22%, 80% { transform: translateY(0); opacity: 1; } 100% { transform: translateY(0); opacity: 0; } }
+
+/* Non-QM: a statement is scanned, then approved */
+.la-nonqm .la-doc { fill: #fff; }
+.la-nonqm .la-doclines path { stroke-opacity: 0.4; stroke-width: 3; }
+.la-nonqm .la-scan { fill: var(--la-c); fill-opacity: 0.3; stroke: none; animation: laScan 4s ease-in-out infinite; }
+.la-nonqm .la-check { transform-origin: center; animation: laCheck 4s cubic-bezier(0.34, 1.6, 0.64, 1) infinite; }
+.la-nonqm .la-check circle { fill: #12A150; stroke: #fff; stroke-width: 3; }
+.la-nonqm .la-check path { stroke: #fff; stroke-width: 3; }
+@keyframes laScan { 0% { transform: translateY(0); opacity: 0; } 8% { opacity: 1; } 55% { transform: translateY(78px); opacity: 1; } 62%, 100% { transform: translateY(78px); opacity: 0; } }
+@keyframes laCheck { 0%, 58% { transform: scale(0); } 70%, 92% { transform: scale(1); } 100% { transform: scale(0); } }
+
+/* High cost program: the rate needle swings down */
+.la-buydown .la-gauge-bg { stroke: rgba(255,255,255,0.18); stroke-width: 12; }
+.la-buydown .la-gauge-fill { stroke-width: 12; stroke-dasharray: 100; animation: laGauge 4.5s cubic-bezier(0.65, 0, 0.35, 1) infinite; }
+.la-buydown .la-needle { transform-box: view-box; transform-origin: 100px 92px; animation: laNeedle 4.5s cubic-bezier(0.65, 0, 0.35, 1) infinite; }
+.la-buydown .la-needle path { stroke: #fff; stroke-width: 4; }
+.la-buydown .la-needle circle { fill: #fff; stroke: none; }
+.la-buydown .la-ticks path { stroke: rgba(255,255,255,0.5); stroke-width: 2; }
+@keyframes laNeedle { 0%, 12% { transform: rotate(62deg); } 55%, 85% { transform: rotate(-58deg); } 100% { transform: rotate(62deg); } }
+@keyframes laGauge { 0%, 12% { stroke-dashoffset: 16; } 55%, 85% { stroke-dashoffset: 82; } 100% { stroke-dashoffset: 16; } }
+
+/* CalHFA: coins drop in and the house fills */
+.la-dpa .la-house { stroke: #fff; stroke-width: 3; }
+.la-dpa .la-fill { fill: var(--la-c); fill-opacity: 0.55; stroke: none; transform-origin: 50% 100%; animation: laFill 4.2s ease-in-out infinite; }
+.la-dpa .la-fall circle { fill: #FFD66B; stroke: #C98A00; stroke-width: 2; }
+.la-dpa .la-fall path { stroke: #8A5F00; stroke-width: 2; }
+.la-dpa .la-fall { animation: laFall 2.1s cubic-bezier(0.55, 0, 0.9, 0.6) infinite; }
+@keyframes laFall { 0% { transform: translateY(-16px); opacity: 0; } 15% { opacity: 1; } 75% { transform: translateY(58px); opacity: 1; } 100% { transform: translateY(70px); opacity: 0; } }
+@keyframes laFill { 0% { transform: scaleY(0.05); } 70%, 88% { transform: scaleY(1); } 100% { transform: scaleY(0.05); } }
+
+@media (max-width: 1024px) {
+  .loan-card, .loan-card:nth-child(-n+3) { grid-column: span 6; }
+  .loan-card:last-child { grid-column: span 12; }
+}
+@media (max-width: 760px) {
+  .fthb { padding: 26px 18px; border-radius: 26px; }
+  .fthb-grid { grid-template-columns: 1fr; }
+  .fthb-card { padding: 20px; }
+}
+@media (max-width: 560px) {
+  .loan-card, .loan-card:nth-child(-n+3), .loan-card:last-child { grid-column: span 12; }
+}

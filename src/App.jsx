@@ -1,5 +1,6 @@
 import { useEffect, useState } from 'react'
 import HelloToKeys from './HelloToKeys.jsx'
+import LoanPrograms from './LoanPrograms.jsx';
 
 const LINKS = {
   blueprint: 'https://blueprint.realstack.app',
@@ -273,63 +274,8 @@ export default function App() {
         </div>
       </section>
 
-      {/* LOAN PROGRAMS */}
-      <section className="light-section" id="loans">
-        <div className="container">
-          <div className="section-header">
-            <div className="label">Loan Programs</div>
-            <div className="glow-line"></div>
-            <h2>Find the right loan.</h2>
-            <p>100+ lenders. Hundreds of products. Here are the ones I use most.</p>
-          </div>
-          <div className="program-grid">
-            <div className="program-card"><h3><Icons.Home />Conventional</h3><p>Good credit, steady income. The workhorse loan.</p><div><span className="program-tag">3% down</span><span className="program-tag">Fixed & ARM</span><span className="program-tag">Conforming</span></div></div>
-            <div className="program-card"><h3><Icons.Dollar />Jumbo</h3><p>Bay Area homes above conforming limits.</p><div><span className="program-tag">Above conforming</span><span className="program-tag">IO available</span><span className="program-tag">Up to $3M+</span></div></div>
-            <div className="program-card"><h3><Icons.Shield />FHA</h3><p>Flexible qualifying for first-time buyers.</p><div><span className="program-tag">3.5% down</span><span className="program-tag">580+ FICO</span><span className="program-tag">Gift funds OK</span></div></div>
-            <div className="program-card"><h3><Icons.ShieldCheck />VA</h3><p>Zero-down for vets and active military.</p><div><span className="program-tag">$0 down</span><span className="program-tag">No MI</span><span className="program-tag">Competitive</span></div></div>
-            <div className="program-card"><h3><Icons.Refresh />Refinance</h3><p>Lower rate, shorter term, cash out, drop PMI.</p><div><span className="program-tag">Rate & term</span><span className="program-tag">Cash-out</span><span className="program-tag">Streamline</span></div></div>
-            <div className="program-card"><h3><Icons.Activity />Investment</h3><p>Single-family, multi-unit, DSCR loans.</p><div><span className="program-tag">DSCR</span><span className="program-tag">1-4 units</span><span className="program-tag">ROI analysis</span></div></div>
-            <div className="program-card"><h3><Icons.Key />First-Time Buyer</h3><p>Programs to make Bay Area homeownership real.</p><div><span className="program-tag">DPA</span><span className="program-tag">3% down</span><span className="program-tag">Blueprint</span></div></div>
-            <div className="program-card"><h3><Icons.CreditCard />Non-QM</h3><p>Self-employed, 1099, bank statements, foreign national.</p><div><span className="program-tag">Bank stmt</span><span className="program-tag">1099</span><span className="program-tag">Asset depletion</span></div></div>
-          </div>
-        </div>
-      </section>
-
-      {/* HIGH COST AREA PURCHASE PROGRAM */}
-      <section className="section" id="highcost" style={{borderTop:'1px solid var(--border)'}}>
-        <div className="container">
-          <div style={{border:'1px solid var(--border)',borderRadius:'var(--radius-xl)',background:'linear-gradient(135deg,rgba(59,107,245,0.08),rgba(43,79,206,0.04))',padding:'40px',position:'relative',overflow:'hidden'}}>
-            <div className="label" style={{color:'var(--accent-light)'}}>First-Time Buyer Spotlight</div>
-            <div className="glow-line" style={{margin:'14px 0 20px'}}></div>
-            <h2 style={{fontSize:'2.1rem',letterSpacing:'-0.04em',marginBottom:'14px'}}>High Cost Area Purchase Program</h2>
-            <p style={{color:'var(--text-secondary)',fontSize:'1rem',lineHeight:'1.7',maxWidth:'640px',marginBottom:'28px'}}>
-              Agency price credits toward an <strong style={{color:'var(--text-primary)'}}>interest rate buydown</strong> for first-time buyers purchasing in the Bay Area's designated high-cost census tracts. Not a loan, not a grant, not taxable. And it never has to be paid back.
-            </p>
-            <div style={{display:'grid',gridTemplateColumns:'repeat(auto-fit,minmax(150px,1fr))',gap:'12px',marginBottom:'30px'}}>
-              <div style={{background:'var(--bg-card)',border:'1px solid var(--border)',borderRadius:'var(--radius)',padding:'18px'}}>
-                <div style={{fontFamily:'var(--mono)',fontSize:'1.4rem',fontWeight:700,color:'var(--accent-light)'}}>Agency</div>
-                <div style={{color:'var(--text-muted)',fontSize:'0.8rem',marginTop:'4px'}}>Price credits for a buydown</div>
-              </div>
-              <div style={{background:'var(--bg-card)',border:'1px solid var(--border)',borderRadius:'var(--radius)',padding:'18px'}}>
-                <div style={{fontFamily:'var(--mono)',fontSize:'1.4rem',fontWeight:700,color:'var(--accent-light)'}}>FTHB</div>
-                <div style={{color:'var(--text-muted)',fontSize:'0.8rem',marginTop:'4px'}}>No ownership in past 3 years</div>
-              </div>
-              <div style={{background:'var(--bg-card)',border:'1px solid var(--border)',borderRadius:'var(--radius)',padding:'18px'}}>
-                <div style={{fontFamily:'var(--mono)',fontSize:'1.4rem',fontWeight:700,color:'var(--accent-light)'}}>≤120%</div>
-                <div style={{color:'var(--text-muted)',fontSize:'0.8rem',marginTop:'4px'}}>Of Area Median Income</div>
-              </div>
-              <div style={{background:'var(--bg-card)',border:'1px solid var(--border)',borderRadius:'var(--radius)',padding:'18px'}}>
-                <div style={{fontFamily:'var(--mono)',fontSize:'1.4rem',fontWeight:700,color:'var(--accent-light)'}}>10 days</div>
-                <div style={{color:'var(--text-muted)',fontSize:'0.8rem',marginTop:'4px'}}>Can close in as few as</div>
-              </div>
-            </div>
-            <div className="btn-group">
-              <a href="/learn/high-cost-area-purchase-program.html" className="btn btn-accent">See how it works &rarr;</a>
-              <a href="#contact" onClick={(e) => scrollTo('contact', e)} className="btn btn-secondary" style={{cursor:'pointer'}}>Check a property</a>
-            </div>
-          </div>
-        </div>
-      </section>
+      {/* LOAN PROGRAMS: first-time buyer block (High Cost Area program + CalHFA) and the program cards */}
+      <LoanPrograms scrollTo={scrollTo} />
 
       {/* CALCULATOR */}
       <section className="section" id="calculator" style={{textAlign:'center'}}>

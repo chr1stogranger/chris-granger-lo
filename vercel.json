@@ -36,7 +36,7 @@
   ],
   "rewrites": [
     {
-      "source": "/((?!assets/|learn/|api/|about/|fonts/).*)",
+      "source": "/((?!assets/|learn/|api/|about/|book/|fonts/).*)",
       "destination": "/index.html"
     }
   ],

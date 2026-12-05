@@ -4,7 +4,7 @@ import HelloToKeys from './HelloToKeys.jsx'
 const LINKS = {
   blueprint: 'https://blueprint.realstack.app',
   pricepoint: 'https://blueprint.realstack.app?mode=pricepoint',
-  calendly: 'https://calendly.com/chrisgranger',
+  book: '/book/',
   substack: 'https://chrisgranger.substack.com',
   apply: 'https://2179191.my1003app.com/952015/register',
   email: 'mailto:cgranger@xperthomelending.com',
@@ -164,7 +164,7 @@ export default function App() {
           <p className="subtitle">I built the tools that make every dollar visible, so you make the best decision on the biggest purchase of your life.</p>
           <div className="btn-group" style={{justifyContent:'center'}}>
             <a href="#calculator" onClick={(e) => scrollTo('calculator', e)} className="btn btn-shimmer btn-lg" style={{cursor:'pointer'}}>Build Your Blueprint</a>
-            <a href={LINKS.calendly} target="_blank" rel="noopener noreferrer" className="btn btn-secondary btn-lg">Schedule a Call &rarr;</a>
+            <a href={LINKS.book} className="btn btn-secondary btn-lg">Schedule a Call &rarr;</a>
           </div>
           <div className="hero-badges">
             <div className="hero-chip"><div className="dot"></div>300+ Five-Star Reviews</div>
@@ -187,7 +187,7 @@ export default function App() {
       </div>
 
       {/* HOW IT WORKS: the pinned "hello to keys" film frame */}
-      <HelloToKeys applyUrl={LINKS.apply} callUrl={LINKS.calendly} />
+      <HelloToKeys applyUrl={LINKS.apply} callUrl={LINKS.book} />
 
       {/* FULL REVIEWS */}
       <section className="section" id="reviews">
@@ -230,7 +230,7 @@ export default function App() {
           <p>First-time buyer, move-up, investor. Let's build your Blueprint.</p>
           <div className="btn-group" style={{justifyContent:'center'}}>
             <a href="#calculator" onClick={(e) => scrollTo('calculator', e)} className="btn btn-accent btn-lg" style={{cursor:'pointer'}}>Build Your Blueprint &rarr;</a>
-            <a href={LINKS.calendly} target="_blank" rel="noopener noreferrer" className="btn btn-secondary btn-lg">Schedule a Call</a>
+            <a href={LINKS.book} className="btn btn-secondary btn-lg">Schedule a Call</a>
           </div>
         </div>
       </section>
@@ -427,7 +427,7 @@ export default function App() {
               <div className="contact-card">
                 <h3>Rather talk first?</h3>
                 <p style={{marginBottom:'14px'}}>15-min discovery, 30-min deep dive, or a full hour.</p>
-                <a href={LINKS.calendly} target="_blank" rel="noopener noreferrer" className="btn btn-primary btn-lg" style={{width:'100%'}}>Book a Call &rarr;</a>
+                <a href={LINKS.book} className="btn btn-primary btn-lg" style={{width:'100%'}}>Book a Call &rarr;</a>
               </div>
               <div className="contact-card">
                 <h3>Phone</h3>
@@ -535,7 +535,7 @@ export default function App() {
                 <li><a href="#newsletter" onClick={(e) => scrollTo('newsletter', e)} style={{cursor:'pointer'}}>Three Point Thursday</a></li>
                 <li><a href="#agents" onClick={(e) => scrollTo('agents', e)} style={{cursor:'pointer'}}>Agent Resources</a></li>
                 <li><a href="#contact" onClick={(e) => scrollTo('contact', e)} style={{cursor:'pointer'}}>Contact</a></li>
-                <li><a href={LINKS.calendly} target="_blank" rel="noopener noreferrer">Calendly</a></li>
+                <li><a href={LINKS.book}>Book a Call</a></li>
                 <li><a href="https://www.realstack.app/" target="_blank" rel="noopener">Built on RealStack</a></li>
               </ul>
             </div>

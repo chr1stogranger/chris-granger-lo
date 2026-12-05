@@ -205,7 +205,7 @@ function HelloToKeys({ applyUrl, callUrl }) {
           <p>Step one is a secure online application. Rather talk first? Book a call.</p>
           <div className="acts">
             <a className="btn btn-accent btn-lg" href={applyUrl} target="_blank" rel="noopener noreferrer">Start Application &rarr;</a>
-            <a className="btn btn-secondary btn-lg" href={callUrl} target="_blank" rel="noopener noreferrer">Schedule a Call</a>
+            <a className="btn btn-secondary btn-lg" href={callUrl}>Schedule a Call</a>
           </div>
           <p className="fine">Sample client and sample numbers, for illustration only. Not a rate quote or a commitment to lend. All loans subject to credit approval.<br /><b>Chris Granger &middot; NMLS #952015 &middot; Xpert Home Lending &middot; NMLS #2179191</b></p>
         </div>

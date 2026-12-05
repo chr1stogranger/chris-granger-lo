@@ -1,6 +1,8 @@
-import { useEffect, useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import HelloToKeys from './HelloToKeys.jsx'
 import LoanPrograms from './LoanPrograms.jsx';
+import Reviews from './Reviews.jsx';
+import './Pizzazz.css';
 
 const LINKS = {
   blueprint: 'https://blueprint.realstack.app',
@@ -50,6 +52,36 @@ const Icons = {
   Close: () => <svg aria-hidden="true" focusable="false" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>,
 }
 
+// A stat that counts up from zero the first time it scrolls into view
+function Stat({ to, decimals = 0, suffix = '' }) {
+  const ref = useRef(null)
+  const [n, setN] = useState(to)
+  useEffect(() => {
+    const el = ref.current
+    if (!el || !('IntersectionObserver' in window) || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return
+    let raf
+    const io = new IntersectionObserver(([entry]) => {
+      if (!entry.isIntersecting) return
+      io.disconnect()
+      const t0 = performance.now(), dur = 1600
+      const tick = (t) => {
+        const k = Math.min(1, (t - t0) / dur)
+        setN(to * (1 - Math.pow(1 - k, 4)))
+        if (k < 1) raf = requestAnimationFrame(tick)
+      }
+      setN(0)
+      raf = requestAnimationFrame(tick)
+    }, { threshold: 0.4 })
+    io.observe(el)
+    return () => { io.disconnect(); cancelAnimationFrame(raf) }
+  }, [to])
+  return <div className="stat-value" ref={ref}>{n.toLocaleString('en-US', { minimumFractionDigits: decimals, maximumFractionDigits: decimals })}{suffix}</div>
+}
+
+// Blocks that rise into place the first time they scroll into view (Pizzazz.css, .rv).
+// Chosen here by selector so the markup stays clean; siblings come in one after another.
+const REVEAL = '.section-header, .marquee, .review-links, .cta-section .container, .about-photo, .about-copy, .loan-card, .fthb, #calculator > .container, #pricepoint > .container, .embed-placeholder, .newsletter-card, .feature-card, .apply-hero, .talk-head, .call-card, .reach-panel, .contact-form-card'
+
 export default function App() {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false)
   const [formData, setFormData] = useState({ name: '', email: '', phone: '', interest: 'Buying a Home', message: '', company: '' }) // company = honeypot
@@ -88,6 +120,22 @@ export default function App() {
     }
     document.addEventListener('pointermove', onMove, { passive: true })
     return () => document.removeEventListener('pointermove', onMove)
+  }, [])
+
+  useEffect(() => {
+    if (!('IntersectionObserver' in window)) return
+    const els = [...document.querySelectorAll(REVEAL)]
+    const io = new IntersectionObserver((entries) => {
+      entries.forEach(en => { if (en.isIntersecting) { en.target.classList.add('is-in'); io.unobserve(en.target) } })
+    }, { threshold: 0.1, rootMargin: '0px 0px -6% 0px' })
+    els.forEach(el => {
+      const sibs = [...el.parentElement.children].filter(c => c.matches(REVEAL))
+      el.style.setProperty('--rd', `${Math.min(sibs.indexOf(el), 7) * 70}ms`)
+      el.classList.add('rv')
+      io.observe(el)
+    })
+    document.documentElement.classList.add('reveal-on')
+    return () => io.disconnect()
   }, [])
 
   const scrollTo = (id, e) => {
@@ -190,10 +238,10 @@ export default function App() {
       <section className="stats-strip">
         <div className="container">
           <div className="stats-row">
-            <div><div className="stat-value">1,000+</div><p>Loans Closed</p></div>
-            <div><div className="stat-value">14</div><p>Years</p></div>
-            <div><div className="stat-value">8</div><p>States Licensed</p></div>
-            <div><div className="stat-value">5.0</div><p>Yelp Rating</p></div>
+            <div><Stat to={1000} suffix="+" /><p>Loans Closed</p></div>
+            <div><Stat to={14} /><p>Years</p></div>
+            <div><Stat to={8} /><p>States Licensed</p></div>
+            <div><Stat to={5} decimals={1} /><p>Yelp Rating</p></div>
           </div>
         </div>
       </section>
@@ -202,44 +250,15 @@ export default function App() {
       {/* HOW IT WORKS: the pinned "hello to keys" film frame */}
       <HelloToKeys applyUrl={LINKS.apply} callUrl={LINKS.book} />
 
-      {/* FULL REVIEWS */}
-      <section className="section" id="reviews">
-        <div className="container">
-          <div className="section-header">
-            <div className="label">Client Reviews</div>
-            <div className="glow-line"></div>
-            <h2>300+ five-star reviews.</h2>
-          </div>
-          <div className="review-featured-row">
-            <div className="review-card featured"><div className="review-featured-label"><span aria-hidden="true">★</span> Featured Review</div><div className="review-stars" role="img" aria-label="5 out of 5 stars"><span aria-hidden="true">★★★★★</span></div><p className="review-text">"I was skeptical when my husband said 'you're going to love his spreadsheet.' I've never loved a spreadsheet in my life. But my skepticism was undeserved. Chris and his spreadsheet made home ownership feel achievable, and he's the reason I'm writing this as a brand new homeowner. He was kind, patient, and left nothing unexplained."</p><div className="review-meta"><div className="review-avatar">LZ</div><div><p className="review-author">Lauren Z.</p><p className="review-source">Google</p></div></div></div>
-            <div className="review-card featured"><div className="review-featured-label"><span aria-hidden="true">★</span> Featured Review</div><div className="review-stars" role="img" aria-label="5 out of 5 stars"><span aria-hidden="true">★★★★★</span></div><p className="review-text">"If another lender told you that you don't qualify, don't give up. Reach out to Chris. He explored every available option and worked tirelessly to find a solution. Thanks to his team's dedication, we got the keys to our new home in just three weeks. His knowledge, creativity, and determination truly set him apart."</p><div className="review-meta"><div className="review-avatar">D</div><div><p className="review-author">Daniel</p><p className="review-source">Google</p></div></div></div>
-            <div className="review-card featured"><div className="review-featured-label"><span aria-hidden="true">★</span> Featured Review</div><div className="review-stars" role="img" aria-label="5 out of 5 stars"><span aria-hidden="true">★★★★★</span></div><p className="review-text">"What sets Chris apart is that he doesn't just process loans, he educates his clients. He guided us through purchasing our first two properties and recently helped us refinance one. Throughout every transaction, we always felt informed, supported, and confident. I recommend Chris without hesitation."</p><div className="review-meta"><div className="review-avatar">JB</div><div><p className="review-author">Jeorgea B.</p><p className="review-source">Yelp</p></div></div></div>
-            <div className="review-card featured"><div className="review-featured-label"><span aria-hidden="true">★</span> Featured Review</div><div className="review-stars" role="img" aria-label="5 out of 5 stars"><span aria-hidden="true">★★★★★</span></div><p className="review-text">"I'm self-employed, so my income isn't straightforward. Chris never once made it feel like we were a burden. He spent countless hours running scenarios and explaining our options. If you're looking for a mortgage broker, especially if you're self-employed, I couldn't recommend him more highly."</p><div className="review-meta"><div className="review-avatar">AK</div><div><p className="review-author">Aaron K.</p><p className="review-source">Yelp</p></div></div></div>
-          </div>
-          <div className="review-row">
-            <div className="review-card"><div className="review-stars" role="img" aria-label="5 out of 5 stars"><span aria-hidden="true">★★★★★</span></div><p className="review-text">"His spreadsheet is incredible. Chris walked us through every detail step by step."</p><div className="review-meta"><div className="review-avatar">FH</div><div><p className="review-author">First-Time Buyer</p><p className="review-source">Yelp</p></div></div></div>
-            <div className="review-card"><div className="review-stars" role="img" aria-label="5 out of 5 stars"><span aria-hidden="true">★★★★★</span></div><p className="review-text">"Incredible ability to connect people with products, even when other lenders say no."</p><div className="review-meta"><div className="review-avatar">BH</div><div><p className="review-author">Homeowner</p><p className="review-source">Google</p></div></div></div>
-            <div className="review-card"><div className="review-stars" role="img" aria-label="5 out of 5 stars"><span aria-hidden="true">★★★★★</span></div><p className="review-text">"Blueprint showed us exactly where every dollar was going. No surprises."</p><div className="review-meta"><div className="review-avatar">RC</div><div><p className="review-author">Repeat Client</p><p className="review-source">Yelp</p></div></div></div>
-          </div>
-          <div className="review-row" style={{marginTop:'16px'}}>
-            <div className="review-card"><div className="review-stars" role="img" aria-label="5 out of 5 stars"><span aria-hidden="true">★★★★★</span></div><p className="review-text">"The only lender I trust with my clients. Communication is top-notch, tools are next-level."</p><div className="review-meta"><div className="review-avatar">SA</div><div><p className="review-author">SF Agent</p><p className="review-source">Yelp</p></div></div></div>
-            <div className="review-card"><div className="review-stars" role="img" aria-label="5 out of 5 stars"><span aria-hidden="true">★★★★★</span></div><p className="review-text">"Closed our jumbo in under 3 weeks when our lender dropped the ball. Saved our purchase."</p><div className="review-meta"><div className="review-avatar">SB</div><div><p className="review-author">SF Buyer</p><p className="review-source">Yelp</p></div></div></div>
-            <div className="review-card"><div className="review-stars" role="img" aria-label="5 out of 5 stars"><span aria-hidden="true">★★★★★</span></div><p className="review-text">"Refinance analysis saved us $400/mo. Showed exactly when we'd break even. No one else came close."</p><div className="review-meta"><div className="review-avatar">OH</div><div><p className="review-author">Oakland Homeowner</p><p className="review-source">Yelp</p></div></div></div>
-          </div>
-          <div style={{textAlign:'center',marginTop:'32px',display:'flex',gap:'12px',justifyContent:'center',flexWrap:'wrap'}}>
-            <a href={LINKS.experience} target="_blank" rel="noopener noreferrer" className="btn btn-secondary">Experience.com &rarr;</a>
-            <a href={LINKS.yelp} target="_blank" rel="noopener noreferrer" className="btn btn-secondary">Yelp &rarr;</a>
-            <a href={LINKS.google} target="_blank" rel="noopener noreferrer" className="btn btn-secondary">Google &rarr;</a>
-            <a href={LINKS.zillow} target="_blank" rel="noopener noreferrer" className="btn btn-secondary">Zillow &rarr;</a>
-          </div>
-        </div>
-      </section>
+      {/* REVIEWS: two rows gliding side to side */}
+      <Reviews links={LINKS} />
 
       {/* CTA */}
       <section className="cta-section">
         <div className="aurora"></div>
+        <div className="cta-grid" aria-hidden="true"></div>
         <div className="container">
-          <h2>Ready to<br/><span className="gradient" style={{background:'linear-gradient(135deg,var(--accent-bright),var(--blue),var(--teal))',WebkitBackgroundClip:'text',WebkitTextFillColor:'transparent',backgroundClip:'text'}}>map out your loan?</span></h2>
+          <h2>Ready to<br/><span className="shine-text">map out your loan?</span></h2>
           <p>First-time buyer, move-up, investor. Let's build your Blueprint.</p>
           <div className="btn-group" style={{justifyContent:'center'}}>
             <a href="#calculator" onClick={(e) => scrollTo('calculator', e)} className="btn btn-accent btn-lg" style={{cursor:'pointer'}}>Build Your Blueprint &rarr;</a>
@@ -252,10 +271,15 @@ export default function App() {
       <section className="section" id="about">
         <div className="container">
           <div className="about-grid-v3">
-            <div style={{aspectRatio:'1',borderRadius:'var(--radius-xl)',background:'var(--bg-card)',border:'1px solid var(--border)',display:'flex',alignItems:'center',justifyContent:'center',overflow:'hidden'}}>
-              <img src="/headshot.jpg" width="667" height="1000" alt="Chris Granger, mortgage broker" style={{width:'100%',height:'100%',objectFit:'cover',objectPosition:'center 24%'}} onError={(e)=>{e.currentTarget.outerHTML='<svg width=\"80\" height=\"80\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"%23737373\" stroke-width=\"1\"><path d=\"M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2\"/><circle cx=\"12\" cy=\"7\" r=\"4\"/></svg>'}} />
+            <div className="about-photo">
+              <span className="about-ring" aria-hidden="true"></span>
+              <div className="about-photo-frame">
+                <img src="/headshot.jpg" width="667" height="1000" alt="Chris Granger, mortgage broker" style={{width:'100%',height:'100%',objectFit:'cover',objectPosition:'center 24%'}} />
+              </div>
+              <span className="about-chip about-chip-a"><strong>1,000+</strong> loans closed</span>
+              <span className="about-chip about-chip-b"><strong>100+</strong> lenders shopped</span>
             </div>
-            <div>
+            <div className="about-copy">
               <div className="label">About</div>
               <h2 style={{fontSize:'2.4rem',margin:'16px 0 20px'}}>Hi, I'm Chris.</h2>
               <p style={{color:'var(--text-secondary)',marginBottom:'16px',fontSize:'0.95rem',lineHeight:'1.7'}}>Mortgage broker since 2012. Over 1,000 loans. Based in the Bay Area. I built <strong style={{color:'var(--text-primary)'}}>Mortgage Blueprint</strong> because the industry was designed to confuse people, and I wanted to fix that.</p>
@@ -265,8 +289,8 @@ export default function App() {
                 <a href="/about/" className="btn btn-secondary">Meet the team &rarr;</a>
               </div>
               <div style={{display:'flex',flexWrap:'wrap',gap:'6px',marginTop:'24px'}}>
-                {['CA','OR','WA','NV','AZ','CO','HI','TX'].map(s => (
-                  <span key={s} className="program-tag" style={{background:'var(--bg-surface)',borderColor:'var(--border)',color:'var(--text-secondary)'}}>{s}</span>
+                {['CA','OR','WA','NV','AZ','CO','HI','TX'].map((s) => (
+                  <span key={s} className="program-tag state-chip">{s}</span>
                 ))}
               </div>
             </div>
@@ -281,14 +305,14 @@ export default function App() {
       <section className="section" id="calculator" style={{textAlign:'center'}}>
         <div className="container">
           <div className="label">Mortgage Blueprint</div>
-          <h2 style={{fontSize:'2.4rem',margin:'16px 0'}}>The calculator that<br/>shows <span className="gradient" style={{background:'linear-gradient(135deg,var(--accent-bright),var(--teal))',WebkitBackgroundClip:'text',WebkitTextFillColor:'transparent',backgroundClip:'text'}}>everything.</span></h2>
+          <h2 style={{fontSize:'2.4rem',margin:'16px 0'}}>The calculator that<br/>shows <span className="shine-text">everything.</span></h2>
           <p style={{color:'var(--text-secondary)',maxWidth:'500px',margin:'0 auto 32px'}}>Payment breakdown. Tax savings. Amortization. Side-by-side comparisons. The same tool I use with every client.</p>
           <div className="btn-group" style={{justifyContent:'center',marginBottom:'48px'}}>
             <a href={LINKS.blueprint} target="_blank" rel="noopener noreferrer" className="btn btn-secondary">Open in new tab &#8599;</a>
             <a href="#contact" onClick={(e) => scrollTo('contact', e)} className="btn btn-accent" style={{cursor:'pointer'}}>Get a custom Blueprint &rarr;</a>
           </div>
         </div>
-        <div className="embed-placeholder embed-blueprint">
+        <div className="embed-placeholder embed-glow embed-blueprint">
           <iframe src={LINKS.blueprint} title="Mortgage Blueprint" allow="clipboard-write" loading="lazy" className="embed-blueprint-frame" />
         </div>
       </section>
@@ -297,10 +321,10 @@ export default function App() {
       <section className="section" id="pricepoint" style={{textAlign:'center',borderTop:'1px solid var(--border)'}}>
         <div className="container">
           <div className="label">PricePoint</div>
-          <h2 style={{fontSize:'2.4rem',margin:'16px 0'}}>Think you know<br/>Bay Area prices?</h2>
+          <h2 style={{fontSize:'2.4rem',margin:'16px 0'}}>Think you know<br/><span className="shine-text">Bay Area prices?</span></h2>
           <p style={{color:'var(--text-secondary)',maxWidth:'460px',margin:'0 auto 48px'}}>Real homes. Real MLS data. Guess the price. Compete on leaderboards.</p>
         </div>
-        <div className="embed-placeholder embed-pricepoint">
+        <div className="embed-placeholder embed-glow embed-pricepoint">
           <iframe src={LINKS.pricepoint} title="PricePoint" allow="clipboard-write" loading="lazy" className="embed-pricepoint-frame" />
         </div>
       </section>
@@ -315,32 +339,27 @@ export default function App() {
             <p>Rates, market data, and strategies. Every Thursday morning.</p>
           </div>
           <div className="newsletter-card">
+            <span className="tpt-glow" aria-hidden="true"></span>
             <h3 style={{fontSize:'1.2rem',fontWeight:'700',marginBottom:'12px',letterSpacing:'-0.02em'}}>Join hundreds of Bay Area pros</h3>
             <p style={{color:'var(--text-secondary)',fontSize:'0.88rem',marginBottom:'24px'}}>Three actionable insights. One email. Every Thursday.</p>
             <div style={{background:'var(--bg-base)',border:'1px solid var(--border)',borderRadius:'var(--radius)',padding:'24px',overflow:'hidden'}}>
               <iframe src="https://chrisgranger.substack.com/embed" width="100%" height="150" style={{border:'none',background:'transparent'}} title="Subscribe to Three Point Thursday" loading="lazy" />
             </div>
-            <div style={{display:'grid',gridTemplateColumns:'repeat(auto-fit, minmax(140px, 1fr))',gap:'16px',marginTop:'24px',textAlign:'left'}}>
-              <div style={{padding:'16px',borderRadius:'var(--radius)',border:'1px solid var(--border)'}}>
-                <p style={{fontSize:'0.75rem',fontWeight:'700',marginBottom:'4px'}}>
-                  <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="var(--accent-light)" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" style={{verticalAlign:'-1px',marginRight:'4px'}}><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg>
-                  Rate Check
-                </p>
-                <p style={{fontSize:'0.72rem',color:'var(--text-muted)'}}>Where rates are and where they're heading</p>
+            <div className="tpt-points">
+              <div className="tpt-point tpt-rate">
+                <svg viewBox="0 0 60 36" aria-hidden="true"><path pathLength="100" d="M2 20h12l6-14 9 26 7-18 5 6h17" /></svg>
+                <h4>Rate Check</h4>
+                <p>Where rates are and where they're heading</p>
               </div>
-              <div style={{padding:'16px',borderRadius:'var(--radius)',border:'1px solid var(--border)'}}>
-                <p style={{fontSize:'0.75rem',fontWeight:'700',marginBottom:'4px'}}>
-                  <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="var(--teal)" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" style={{verticalAlign:'-1px',marginRight:'4px'}}><line x1="18" y1="20" x2="18" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="6" y1="20" x2="6" y2="14"/></svg>
-                  Market Data
-                </p>
-                <p style={{fontSize:'0.72rem',color:'var(--text-muted)'}}>Analysis and trends that affect your wallet</p>
+              <div className="tpt-point tpt-data">
+                <svg viewBox="0 0 60 36" aria-hidden="true"><rect x="8" y="16" width="9" height="18" rx="3" /><rect x="25" y="4" width="9" height="30" rx="3" /><rect x="42" y="11" width="9" height="23" rx="3" /></svg>
+                <h4>Market Data</h4>
+                <p>Analysis and trends that affect your wallet</p>
               </div>
-              <div style={{padding:'16px',borderRadius:'var(--radius)',border:'1px solid var(--border)'}}>
-                <p style={{fontSize:'0.75rem',fontWeight:'700',marginBottom:'4px'}}>
-                  <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="var(--green)" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" style={{verticalAlign:'-1px',marginRight:'4px'}}><circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="6"/><circle cx="12" cy="12" r="2"/></svg>
-                  Strategy
-                </p>
-                <p style={{fontSize:'0.72rem',color:'var(--text-muted)'}}>Actionable tips you can use this week</p>
+              <div className="tpt-point tpt-strategy">
+                <svg viewBox="0 0 60 36" aria-hidden="true"><circle cx="30" cy="18" r="15" /><circle cx="30" cy="18" r="9" /><circle className="tpt-bull" cx="30" cy="18" r="3.500" /></svg>
+                <h4>Strategy</h4>
+                <p>Actionable tips you can use this week</p>
               </div>
             </div>
           </div>

@@ -126,75 +126,66 @@ const PROGRAMS = [
 
 export default function LoanPrograms({ scrollTo }) {
   return (
-    <section className="light-section" id="loans">
+    <section className="light-section loans-section" id="loans">
       <div className="container">
         <div className="section-header">
           <div className="label">Loan Programs</div>
-          <div className="glow-line"></div>
           <h2>Find the right loan.</h2>
           <p>100+ lenders. Hundreds of products. Here are the ones I use most.</p>
         </div>
 
-        {/* First-time buyers lead: the two assistance programs live inside this block */}
-        <div className="fthb">
-          <span className="fthb-glow fthb-glow-a" aria-hidden="true"></span>
-          <span className="fthb-glow fthb-glow-b" aria-hidden="true"></span>
-          <div className="fthb-head">
-            <div>
-              <div className="fthb-eyebrow">First-time buyer programs</div>
-              <h3>Buying your first home in the Bay Area</h3>
-              <p>Help with the rate and help with the down payment. I check which ones you and the property qualify for.</p>
-            </div>
-            <div className="fthb-tags">
-              <span>3% down conventional</span><span>3.5% down FHA</span><span>Gift funds OK</span>
-            </div>
+        {/* Two equal halves: the seven loan types, and the first-time buyer programs */}
+        <div className="loans-split">
+          <div className="loan-grid">
+            {PROGRAMS.map(p => (
+              <article key={p.key} className={`loan-card loan-${p.key}`}>
+                <div className={`loan-art la la-${p.key}`}>{ART[p.key]}</div>
+                <div className="loan-body">
+                  <div className="loan-top">
+                    <h3>{p.name}</h3>
+                    <div className="loan-tags">{p.tags.map(t => <span key={t} className="program-tag">{t}</span>)}</div>
+                  </div>
+                  <p>{p.text}</p>
+                </div>
+              </article>
+            ))}
           </div>
 
-          <div className="fthb-grid">
+          <div className="fthb">
+            <span className="fthb-glow fthb-glow-a" aria-hidden="true"></span>
+            <span className="fthb-glow fthb-glow-b" aria-hidden="true"></span>
+            <div className="fthb-head">
+              <div className="fthb-eyebrow">First-time buyer programs</div>
+              <h3>Buying your first home in the Bay Area</h3>
+            </div>
+
             <article className="fthb-card" id="highcost">
               <div className="fthb-art la la-buydown">{ART.buydown}</div>
-              <div className="fthb-kicker">Help with the rate</div>
-              <h4>High Cost Area Purchase Program</h4>
-              <p>Agency price credits toward an <strong>interest rate buydown</strong> for first-time buyers purchasing in the Bay Area's designated high-cost census tracts. Not a loan, not a grant, not taxable. And it never has to be paid back.</p>
-              <div className="fthb-stats">
-                <div><strong>Agency</strong><span>Price credits for a buydown</span></div>
-                <div><strong>FTHB</strong><span>No ownership in past 3 years</span></div>
-                <div><strong>&le;120%</strong><span>Of Area Median Income</span></div>
-                <div><strong>10 days</strong><span>Can close in as few as</span></div>
-              </div>
-              <div className="fthb-actions">
-                <a href="/learn/high-cost-area-purchase-program.html" className="fthb-btn fthb-btn-solid">See how it works &rarr;</a>
-                <a href="#contact" onClick={(e) => scrollTo('contact', e)} className="fthb-btn">Check a property</a>
+              <div className="fthb-body">
+                <div className="fthb-kicker">Help with the rate</div>
+                <h4>High Cost Area Purchase Program</h4>
+                <p>Price credits toward an <strong>interest rate buydown</strong> in Bay Area high-cost census tracts. Not a loan. Never paid back.</p>
+                <div className="fthb-chips"><span>First-time buyers</span><span>&le;120% area income</span><span>10-day close</span></div>
+                <div className="fthb-actions">
+                  <a href="/learn/high-cost-area-purchase-program.html" className="fthb-btn fthb-btn-solid">See how it works &rarr;</a>
+                  <a href="#contact" onClick={(e) => scrollTo('contact', e)} className="fthb-btn">Check a property</a>
+                </div>
               </div>
             </article>
 
             <article className="fthb-card">
               <div className="fthb-art la la-dpa">{ART.dpa}</div>
-              <div className="fthb-kicker">Help with the down payment</div>
-              <h4>CalHFA down payment assistance</h4>
-              <p>California's housing agency pairs a first mortgage with a <strong>second loan for your down payment or closing costs</strong>. The assistance loan has no monthly payment and is repaid when you sell, refinance or pay off the home.</p>
-              <div className="fthb-stats">
-                <div><strong>MyHome</strong><span>CalHFA's assistance loan</span></div>
-                <div><strong>Deferred</strong><span>No monthly payment on it</span></div>
-                <div><strong>FTHB</strong><span>First-time buyers</span></div>
-                <div><strong>Limits</strong><span>Income limits by county</span></div>
-              </div>
-              <div className="fthb-actions">
-                <a href="#contact" onClick={(e) => scrollTo('contact', e)} className="fthb-btn fthb-btn-solid">See if you qualify &rarr;</a>
+              <div className="fthb-body">
+                <div className="fthb-kicker">Help with the down payment</div>
+                <h4>CalHFA down payment assistance</h4>
+                <p>A <strong>second loan for your down payment or closing costs</strong>, with no monthly payment. Repaid when you sell or refinance.</p>
+                <div className="fthb-chips"><span>First-time buyers</span><span>Deferred payment</span><span>County income limits</span></div>
+                <div className="fthb-actions">
+                  <a href="#contact" onClick={(e) => scrollTo('contact', e)} className="fthb-btn fthb-btn-solid">See if you qualify &rarr;</a>
+                </div>
               </div>
             </article>
           </div>
-        </div>
-
-        <div className="loan-grid">
-          {PROGRAMS.map(p => (
-            <article key={p.key} className={`loan-card loan-${p.key}`}>
-              <div className={`loan-art la la-${p.key}`}>{ART[p.key]}</div>
-              <h3>{p.name}</h3>
-              <p>{p.text}</p>
-              <div className="loan-tags">{p.tags.map(t => <span key={t} className="program-tag">{t}</span>)}</div>
-            </article>
-          ))}
         </div>
       </div>
     </section>

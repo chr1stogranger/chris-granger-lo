@@ -13,7 +13,7 @@ const LINKS = {
   google: 'https://www.google.com/maps/place/Chris+Granger+-+Xpert+Home+Lending/@37.7737537,-122.2764211,17z/data=!4m8!3m7!1s0x808f81f3a067ec4d:0x41aad9cf5c9a7c9f!8m2!3d37.7737537!4d-122.2764211!9m1!1b1!16s%2Fg%2F11h5s4x2qy',
   experience: 'https://www.experience.com/reviews/chris-granger',
   zillow: 'https://www.zillow.com/lender-profile/chr1stogranger/',
-  linkedin: 'https://www.linkedin.com/in/christogranger/',
+  linkedin: 'https://www.linkedin.com/in/chris-granger-99280626/',
 }
 
 const Icons = {

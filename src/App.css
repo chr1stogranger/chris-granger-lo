@@ -478,22 +478,62 @@ textarea:focus-visible {
 .contact-card h3 { font-size: 0.82rem; font-weight: 700; margin-bottom: 8px; letter-spacing: -0.01em; }
 .contact-card p, .contact-card a:not(.btn) { font-size: 0.82rem; color: var(--text-secondary); }
 .contact-card a:not(.btn):hover { color: var(--accent-light); }
-.contact-form-card {
-  background: var(--bg-card); border: 1px solid var(--border); border-radius: var(--radius-xl);
-  padding: 36px; box-shadow: var(--shadow-card);
+/* Direct line panel beside the message form */
+.reach-panel {
+  position: relative; isolation: isolate; overflow: hidden; display: flex; flex-direction: column; gap: 26px;
+  padding: 36px; border-radius: var(--radius-xl); color: #fff;
+  background: linear-gradient(160deg, #0B1B4D 0%, #14297A 55%, #1E3FB8 100%);
+  box-shadow: 0 24px 48px -28px rgba(11,27,77,0.7), inset 0 1px 0 rgba(255,255,255,0.14);
 }
-.contact-form-card h3 { font-size: 1.1rem; font-weight: 700; margin-bottom: 24px; letter-spacing: -0.02em; }
+.reach-glow { position: absolute; z-index: -1; width: 420px; height: 420px; right: -160px; top: -180px; border-radius: 50%; background: #10D0B7; opacity: 0.35; filter: blur(80px); animation: aurora 18s ease-in-out infinite; }
+.reach-top { display: flex; align-items: center; gap: 16px; }
+.reach-top img { width: 64px; height: 64px; border-radius: 50%; object-fit: cover; border: 2px solid rgba(255,255,255,0.55); box-shadow: 0 0 0 6px rgba(255,255,255,0.08); }
+.reach-eyebrow { display: inline-flex; align-items: center; gap: 8px; font-family: var(--mono); font-size: 0.62rem; font-weight: 600; text-transform: uppercase; letter-spacing: 2px; color: rgba(255,255,255,0.75); margin-bottom: 4px; }
+.reach-eyebrow::before { content: ''; width: 7px; height: 7px; border-radius: 50%; background: #34E3B0; box-shadow: 0 0 0 0 rgba(52,227,176,0.6); animation: reachDot 2.2s ease-out infinite; }
+@keyframes reachDot { 0% { box-shadow: 0 0 0 0 rgba(52,227,176,0.6); } 70%, 100% { box-shadow: 0 0 0 9px rgba(52,227,176,0); } }
+.reach-panel h3 { font-size: 1.5rem; font-weight: 800; letter-spacing: -0.03em; color: #fff; }
+.reach-rows { display: flex; flex-direction: column; gap: 10px; flex: 1; }
+.reach-row {
+  display: flex; align-items: center; gap: 14px; padding: 14px 16px; border-radius: 18px; color: #fff; text-decoration: none;
+  background: rgba(255,255,255,0.07); border: 1px solid rgba(255,255,255,0.12);
+  transition: background 0.3s ease, border-color 0.3s ease, transform 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+}
+a.reach-row:hover { background: rgba(255,255,255,0.14); border-color: rgba(255,255,255,0.32); transform: translateX(4px); color: #fff; }
+.reach-icon { flex-shrink: 0; width: 42px; height: 42px; border-radius: 50%; display: inline-flex; align-items: center; justify-content: center; background: rgba(255,255,255,0.12); }
+.reach-icon svg { width: 19px; height: 19px; }
+.reach-text { display: flex; flex-direction: column; min-width: 0; flex: 1; }
+.reach-label { font-family: var(--mono); font-size: 0.6rem; font-weight: 600; text-transform: uppercase; letter-spacing: 1.8px; color: rgba(255,255,255,0.65); }
+.reach-value { font-size: 0.98rem; font-weight: 600; overflow-wrap: anywhere; }
+.reach-row-big .reach-value { font-size: clamp(1.5rem, 2.6vw, 2rem); font-weight: 800; letter-spacing: -0.03em; font-variant-numeric: tabular-nums; line-height: 1.15; white-space: nowrap; }
+.reach-arrow { font-size: 1.1rem; opacity: 0.6; transition: transform 0.4s cubic-bezier(0.16, 1, 0.3, 1), opacity 0.3s ease; }
+a.reach-row:hover .reach-arrow { transform: translateX(4px); opacity: 1; }
+.reach-actions { display: flex; gap: 10px; flex-wrap: wrap; }
+.reach-pill { flex: 1; text-align: center; padding: 12px 18px; border-radius: var(--radius-full); background: #fff; color: #14297A; font-weight: 700; font-size: 0.9rem; text-decoration: none; transition: transform 0.3s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.3s ease; }
+.reach-pill:hover { transform: translateY(-2px); box-shadow: 0 10px 22px -10px rgba(0,0,0,0.5); color: #14297A; }
+.reach-foot { font-family: var(--mono); font-size: 0.62rem; text-transform: uppercase; letter-spacing: 1.8px; color: rgba(255,255,255,0.55); }
+@media (max-width: 620px) { .reach-panel { padding: 26px 20px; } .reach-row-big .reach-value { font-size: 1.35rem; } }
+
+.contact-form-card {
+  position: relative; background: linear-gradient(180deg, #FFFFFF 0%, #F6F9FF 100%); border: 1px solid var(--border); border-radius: var(--radius-xl);
+  padding: 36px; box-shadow: 0 24px 48px -32px rgba(43,79,206,0.35), var(--shadow-card);
+}
+.contact-form-card::before {
+  content: ''; position: absolute; left: 36px; right: 36px; top: -1px; height: 3px; border-radius: 3px;
+  background: linear-gradient(90deg, #10D0B7, #3B6BF5, #8B6CF6, #10D0B7); background-size: 200% 100%; animation: shimmer 6s linear infinite;
+}
+.contact-form-card h3 { font-size: 1.5rem; font-weight: 800; margin-bottom: 6px; letter-spacing: -0.03em; }
+.contact-form-sub { font-size: 0.92rem; color: var(--text-secondary); margin-bottom: 24px; }
 .form-group { margin-bottom: 14px; }
 .form-label { display: block; font-family: var(--mono); font-size: 0.62rem; font-weight: 600; color: var(--text-muted); text-transform: uppercase; letter-spacing: 1.5px; margin-bottom: 6px; }
 .form-input, .form-select, .form-textarea {
-  width: 100%; padding: 10px 14px; background: #fff;
-  border: 1px solid var(--border-hover); border-radius: 8px;
-  font-size: 0.88rem; font-family: var(--font); color: var(--text-primary);
+  width: 100%; padding: 13px 16px; background: #fff;
+  border: 1px solid var(--border-hover); border-radius: 14px;
+  font-size: 0.95rem; font-family: var(--font); color: var(--text-primary);
   transition: all 0.2s ease;
 }
 .form-input:focus, .form-select:focus, .form-textarea:focus {
   outline: none; border-color: var(--accent);
-  box-shadow: 0 0 0 3px rgba(59,107,245,0.18);
+  box-shadow: 0 0 0 4px rgba(59,107,245,0.16), 0 8px 20px -12px rgba(59,107,245,0.5);
 }
 .form-input::placeholder { color: var(--text-muted); }
 .form-select option { background: var(--bg-card); }

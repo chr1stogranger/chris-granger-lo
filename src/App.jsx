@@ -455,22 +455,41 @@ export default function App() {
           <p className="talk-alt">Not sure which one? Pick the closest fit, or call or text <a href={LINKS.phone}>(415) 987-8489</a>.</p>
 
           <div className="contact-grid">
-            <div className="contact-side">
-              <div className="contact-card">
-                <h3>Phone</h3>
-                <a href={LINKS.phone}>(415) 987-8489</a>
+            <div className="reach-panel">
+              <span className="reach-glow" aria-hidden="true"></span>
+              <div className="reach-top">
+                <img src="/headshot-sm.jpg" alt="Chris Granger" width="64" height="64" loading="lazy" />
+                <div>
+                  <div className="reach-eyebrow">Direct line</div>
+                  <h3>Reach Chris directly</h3>
+                </div>
               </div>
-              <div className="contact-card">
-                <h3>Email</h3>
-                <a href={LINKS.email}>cgranger@xperthomelending.com</a>
+              <div className="reach-rows">
+                <a className="reach-row reach-row-big" href={LINKS.phone}>
+                  <span className="reach-icon"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg></span>
+                  <span className="reach-text"><span className="reach-label">Call or text</span><span className="reach-value">(415) 987-8489</span></span>
+                  <span className="reach-arrow" aria-hidden="true">&rarr;</span>
+                </a>
+                <a className="reach-row" href={LINKS.email}>
+                  <span className="reach-icon"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="M22 6l-10 7L2 6"/></svg></span>
+                  <span className="reach-text"><span className="reach-label">Email</span><span className="reach-value">cgranger@xperthomelending.com</span></span>
+                  <span className="reach-arrow" aria-hidden="true">&rarr;</span>
+                </a>
+                <div className="reach-row">
+                  <span className="reach-icon"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg></span>
+                  <span className="reach-text"><span className="reach-label">Location</span><span className="reach-value">Alameda & San Francisco, CA</span></span>
+                </div>
               </div>
-              <div className="contact-card">
-                <h3>Location</h3>
-                <p>Alameda & San Francisco, CA</p>
+              <div className="reach-actions">
+                <a className="reach-pill" href={LINKS.phone}>Call</a>
+                <a className="reach-pill" href="sms:4159878489">Text</a>
+                <a className="reach-pill" href={LINKS.email}>Email</a>
               </div>
+              <div className="reach-foot">NMLS #952015 &middot; Xpert Home Lending</div>
             </div>
             <form className="contact-form-card" onSubmit={handleSubmit}>
               <h3>Send a message</h3>
+              <p className="contact-form-sub">Tell me what you are working on. It comes straight to me.</p>
               <input type="text" name="company" value={formData.company} onChange={e => setFormData({...formData, company: e.target.value})} tabIndex={-1} autoComplete="off" aria-hidden="true" style={{position:'absolute',left:'-9999px'}} />
               <div className="form-group">
                 <label className="form-label" htmlFor="contact-name">Name *</label>

@@ -4,7 +4,7 @@ import HelloToKeys from './HelloToKeys.jsx'
 const LINKS = {
   blueprint: 'https://blueprint.realstack.app',
   pricepoint: 'https://blueprint.realstack.app?mode=pricepoint',
-  book: '/book/',
+  book: '#book',
   substack: 'https://chrisgranger.substack.com',
   apply: 'https://2179191.my1003app.com/952015/register',
   email: 'mailto:cgranger@xperthomelending.com',
@@ -15,6 +15,18 @@ const LINKS = {
   zillow: 'https://www.zillow.com/lender-profile/chr1stogranger/',
   linkedin: 'https://www.linkedin.com/in/chris-granger-99280626/',
 }
+
+// The six call types. The same links are on /book/ (public/book/index.html): change both.
+const CAL = 'https://calendar.google.com/calendar/appointments/schedules/';
+const CALLS = [
+  { min: 15, title: 'Quick question or check-in', how: 'Phone call', url: CAL + 'AcZssZ1mZPLuSWdE2AhdukYe3mVwF1IE1MuyomAV_oFILdjneObZZQupDygCO-fmHyb6iuNMS7gN0pQj', text: 'One question, an updated pre-approval letter, or a status check on your loan.' },
+  { min: 30, title: 'Rate check: should I refinance?', how: 'Phone call', url: CAL + 'AcZssZ2uhzEyIcLD8LZQ7a6W5GsCN1KnTkLgImEwFWME8TUErqiUMwyzx0ev0I-xHu3NnTJG5n2yAV8K', text: "You already own. We look at today's rates against your current loan and see if a refinance pays for itself." },
+  { min: 30, title: 'Making an offer or in contract', how: 'Phone call', url: CAL + 'AcZssZ1HzYmItrWuwFPqxQMIa_aO2RdBV24q_uv_2pAVhkkzfTUma8XFMhGf9NcwyoAt7yBUH6qx1F2C', text: 'You found the house. We run the numbers on that property, or walk through next steps once your offer is accepted.' },
+  { min: 30, title: 'Realtors and professional partners', how: 'Phone call', url: CAL + 'AcZssZ1vGDZF-BPL6wqjGW82tifYcTnYV7Ek_SI1AdlmVjT2Vq9wfMzKU624UOAodvLO0Gf5hXO6Mgjz', text: "For agents, attorneys, CPAs and financial planners. Talk through a client's scenario or how we can work together." },
+  { min: 60, title: 'Pre-qualification consultation', how: 'Phone call', url: CAL + 'AcZssZ04PFvfk4CDijvgP7saExmzf0q0DEwnD4WSVlNgdVUGLGbPeLK_yId2iwAyGtuBvLNwNQ8Vy62Y', text: 'You have bought before, or your situation takes some explaining: self-employed, investment property, a unique income story. We map out what you qualify for.' },
+  { min: 90, title: 'First-time homebuyer consultation', how: 'Google Meet video', featured: true, url: CAL + 'AcZssZ2AVjBtw-FHb0D4Z4eqdKw3kmdWXvZ9bYVP3IDRUrAD4q6ejGggS6mMM06I8x5bZmozm-RQ8b6C', text: 'Just starting out and it feels like a lot? I explain the whole process, what you qualify for and what you can truly afford. Join from a computer so we can look at your numbers together.' },
+];
+
 
 const Icons = {
   Blueprint: () => <svg aria-hidden="true" focusable="false" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 9h18"/><path d="M9 21V9"/></svg>,
@@ -417,18 +429,33 @@ export default function App() {
             <div className="glow-line"></div>
             <h2>Let's map out<br/>your loan.</h2>
           </div>
+          <a href={LINKS.apply} target="_blank" rel="noopener noreferrer" className="apply-hero" aria-label="Apply now: start the secure online loan application">
+            <span className="apply-hero-glow apply-hero-glow-a" aria-hidden="true"></span>
+            <span className="apply-hero-glow apply-hero-glow-b" aria-hidden="true"></span>
+            <span className="apply-hero-sheen" aria-hidden="true"></span>
+            <span className="apply-hero-eyebrow">Step 1 &middot; Secure online application</span>
+            <span className="apply-hero-title">Apply Now<span className="apply-hero-arrow" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></span>
+            <span className="apply-hero-sub">Start here. The application is the fastest way to real numbers on your loan.</span>
+          </a>
+
+          <div className="talk-head" id="book">
+            <h3>Rather talk first?</h3>
+            <p>Pick the call that fits where you are. Every call is free, and you choose the time.</p>
+          </div>
+          <div className="call-grid">
+            {CALLS.map(c => (
+              <a key={c.url} className={'call-card' + (c.featured ? ' featured' : '')} href={c.url} target="_blank" rel="noopener noreferrer">
+                <div className="call-time"><strong>{c.min}</strong><span>minutes</span></div>
+                <h4>{c.title}</h4>
+                <p>{c.text}</p>
+                <div className="call-foot"><span className="call-how">{c.how}</span><span className="call-go">Pick a time &rarr;</span></div>
+              </a>
+            ))}
+          </div>
+          <p className="talk-alt">Not sure which one? Pick the closest fit, or call or text <a href={LINKS.phone}>(415) 987-8489</a>.</p>
+
           <div className="contact-grid">
             <div className="contact-side">
-              <div className="contact-card" style={{background:'linear-gradient(135deg,rgba(59,107,245,0.14),rgba(43,79,206,0.06))',borderColor:'rgba(59,107,245,0.3)'}}>
-                <h3 style={{color:'var(--accent-light)'}}>Step 1: Apply</h3>
-                <p style={{marginBottom:'14px'}}>Secure online loan application.</p>
-                <a href={LINKS.apply} target="_blank" rel="noopener noreferrer" className="btn btn-accent btn-lg" style={{width:'100%'}}>Start Application &rarr;</a>
-              </div>
-              <div className="contact-card">
-                <h3>Rather talk first?</h3>
-                <p style={{marginBottom:'14px'}}>15-min discovery, 30-min deep dive, or a full hour.</p>
-                <a href={LINKS.book} className="btn btn-primary btn-lg" style={{width:'100%'}}>Book a Call &rarr;</a>
-              </div>
               <div className="contact-card">
                 <h3>Phone</h3>
                 <a href={LINKS.phone}>(415) 987-8489</a>

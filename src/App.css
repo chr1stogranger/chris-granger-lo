@@ -396,6 +396,78 @@ textarea:focus-visible {
 .cta-section h2 { font-size: 3rem; font-weight: 900; margin-bottom: 16px; letter-spacing: -0.04em; }
 .cta-section p { font-size: 1rem; color: var(--text-secondary); margin-bottom: 36px; max-width: 480px; margin-left: auto; margin-right: auto; }
 
+/* Apply: the one big action in the contact section */
+.apply-hero {
+  position: relative; isolation: isolate; overflow: hidden; display: flex; flex-direction: column;
+  align-items: center; justify-content: center; text-align: center; gap: 18px;
+  min-height: clamp(320px, 48vh, 500px); padding: 56px 28px; margin-bottom: 72px;
+  border-radius: 36px; color: #fff; text-decoration: none;
+  background: linear-gradient(135deg, #0B1B4D 0%, #1E3FB8 45%, #3B6BF5 100%);
+  box-shadow: 0 30px 60px -28px rgba(43,79,206,0.65), inset 0 1px 0 rgba(255,255,255,0.18);
+  transition: transform 0.5s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.5s cubic-bezier(0.16, 1, 0.3, 1);
+}
+.apply-hero:hover, .apply-hero:focus-visible { transform: translateY(-4px) scale(1.008); color: #fff; box-shadow: 0 44px 80px -30px rgba(43,79,206,0.8), inset 0 1px 0 rgba(255,255,255,0.24); }
+.apply-hero:active { transform: scale(0.995); }
+.apply-hero-glow { position: absolute; z-index: -1; border-radius: 50%; filter: blur(70px); animation: aurora 14s ease-in-out infinite; }
+.apply-hero-glow-a { width: 520px; height: 520px; left: -140px; top: -220px; background: #10D0B7; opacity: 0.45; }
+.apply-hero-glow-b { width: 560px; height: 560px; right: -160px; bottom: -260px; background: #8B6CF6; opacity: 0.55; animation-duration: 19s; animation-direction: reverse; }
+.apply-hero-sheen {
+  position: absolute; inset: 0; z-index: -1; pointer-events: none;
+  background: linear-gradient(105deg, transparent 38%, rgba(255,255,255,0.16) 50%, transparent 62%);
+  background-size: 250% 100%; animation: applySheen 5.5s ease-in-out infinite;
+}
+@keyframes applySheen { 0%, 55% { background-position: 130% 0; } 100% { background-position: -130% 0; } }
+.apply-hero-eyebrow {
+  font-family: var(--mono); font-size: 0.7rem; font-weight: 600; text-transform: uppercase; letter-spacing: 2.5px;
+  padding: 7px 16px; border-radius: var(--radius-full); background: rgba(255,255,255,0.12); border: 1px solid rgba(255,255,255,0.22);
+}
+.apply-hero-title {
+  display: inline-flex; align-items: center; gap: clamp(14px, 2.4vw, 32px);
+  font-size: clamp(3.2rem, 10vw, 7.5rem); font-weight: 800; letter-spacing: -0.05em; line-height: 0.95;
+}
+.apply-hero-arrow {
+  display: inline-flex; align-items: center; justify-content: center; flex-shrink: 0;
+  width: clamp(52px, 8vw, 104px); height: clamp(52px, 8vw, 104px); border-radius: 50%;
+  background: #fff; color: #1E3FB8; box-shadow: 0 0 0 0 rgba(255,255,255,0.45);
+  animation: applyPulse 2.6s ease-out infinite;
+  transition: transform 0.5s cubic-bezier(0.16, 1, 0.3, 1);
+}
+.apply-hero-arrow svg { width: 46%; height: 46%; transition: transform 0.5s cubic-bezier(0.16, 1, 0.3, 1); }
+.apply-hero:hover .apply-hero-arrow { transform: translateX(10px); }
+.apply-hero:hover .apply-hero-arrow svg { transform: translateX(3px); }
+@keyframes applyPulse { 0% { box-shadow: 0 0 0 0 rgba(255,255,255,0.45); } 70%, 100% { box-shadow: 0 0 0 26px rgba(255,255,255,0); } }
+.apply-hero-sub { font-size: 1.05rem; color: rgba(255,255,255,0.86); max-width: 520px; line-height: 1.6; }
+
+/* Call options, shown in place (same six as /book/) */
+.talk-head { text-align: center; max-width: 620px; margin: 0 auto 28px; scroll-margin-top: 88px; }
+.talk-head h3 { font-size: 1.9rem; font-weight: 800; letter-spacing: -0.03em; color: var(--text-primary); margin-bottom: 8px; }
+.talk-head p { font-size: 1rem; color: var(--text-secondary); line-height: 1.6; }
+.call-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+.call-card { display: flex; flex-direction: column; background: var(--bg-card); border: 1px solid var(--border); border-radius: var(--radius-lg); padding: 24px; text-decoration: none; box-shadow: var(--shadow-card); transition: all 0.25s; }
+.call-card:hover { border-color: var(--accent); background: var(--bg-card-hover); transform: translateY(-3px); }
+.call-time { display: flex; align-items: baseline; gap: 6px; margin-bottom: 14px; color: var(--text-primary); }
+.call-time strong { font-size: 2rem; font-weight: 800; letter-spacing: -0.04em; line-height: 1; font-variant-numeric: tabular-nums; }
+.call-time span { font-family: var(--mono); font-size: 0.65rem; font-weight: 600; text-transform: uppercase; letter-spacing: 1.5px; color: var(--text-muted); }
+.call-card h4 { font-size: 1.05rem; font-weight: 700; letter-spacing: -0.01em; color: var(--text-primary); line-height: 1.3; margin-bottom: 8px; }
+.call-card p { font-size: 0.88rem; color: var(--text-secondary); line-height: 1.55; margin-bottom: 20px; flex: 1; }
+.call-foot { display: flex; justify-content: space-between; align-items: center; gap: 12px; padding-top: 16px; border-top: 1px solid var(--border); }
+.call-how { font-family: var(--mono); font-size: 0.62rem; font-weight: 600; text-transform: uppercase; letter-spacing: 1.2px; color: var(--text-muted); }
+.call-go { font-size: 0.85rem; font-weight: 600; color: var(--accent-light); white-space: nowrap; }
+.call-card.featured { background: var(--pastel); border-color: var(--pastel-border); }
+.call-card.featured:hover { background: var(--pastel); border-color: var(--accent); }
+.talk-alt { text-align: center; color: var(--text-secondary); font-size: 0.95rem; margin: 28px 0 64px; }
+.talk-alt a { color: var(--accent-light); font-weight: 600; }
+@media (max-width: 960px) { .call-grid { grid-template-columns: repeat(2, 1fr); } }
+@media (max-width: 620px) {
+  .call-grid { grid-template-columns: 1fr; }
+  .apply-hero { border-radius: 28px; padding: 44px 20px; margin-bottom: 56px; min-height: 300px; }
+  .apply-hero-title { flex-direction: column; gap: 20px; }
+  .apply-hero-eyebrow { font-size: 0.6rem; letter-spacing: 1.5px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .apply-hero:hover, .call-card:hover, .apply-hero:hover .apply-hero-arrow { transform: none; }
+}
+
 .contact-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 32px; }
 .contact-side { display: flex; flex-direction: column; gap: 12px; }
 .contact-card {

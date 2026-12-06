@@ -46,7 +46,11 @@
 .mq-row { overflow: hidden; }
 .mq-track { display: flex; width: max-content; animation: mqSlide 70s linear infinite; }
 .mq-reverse .mq-track { animation-direction: reverse; animation-duration: 55s; }
-.mq-row:hover .mq-track, .mq-row:active .mq-track, .mq-row:focus-within .mq-track { animation-play-state: paused; }
+.mq-row:hover .mq-track, .mq-row:active .mq-track, .mq-row:focus-within .mq-track, .mq-paused .mq-track { animation-play-state: paused; }
+/* The Pause reviews pill above the rows */
+.mq-controls { display: flex; justify-content: center; margin: -14px 0 6px; }
+.mq-toggle { font-family: var(--mono); font-size: 0.68rem; font-weight: 600; letter-spacing: 1.2px; text-transform: uppercase; padding: 7px 16px; border-radius: var(--radius-full); border: 1px solid var(--border); background: #fff; color: var(--text-secondary); cursor: pointer; transition: color 0.2s ease, border-color 0.2s ease; }
+.mq-toggle:hover, .mq-toggle[aria-pressed="true"] { color: var(--text-primary); border-color: var(--accent); }
 .mq-set { display: flex; gap: 16px; padding-right: 16px; align-items: stretch; }
 @keyframes mqSlide { to { transform: translateX(-50%); } }
 .mq-card { flex: 0 0 320px; margin: 0; display: flex; flex-direction: column; padding: 22px 24px; border-radius: 22px; transition: transform 0.45s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.4s ease, border-color 0.3s ease; }
@@ -162,8 +166,9 @@
   .newsletter-card { padding: 32px 20px; }
 }
 
-/* No motion: the review rows become rows you scroll by hand */
+/* No motion: the review rows become rows you scroll by hand, so there is nothing to pause */
 @media (prefers-reduced-motion: reduce) {
+  .mq-controls { display: none; }
   .mq-row { overflow-x: auto; }
   .mq-set[aria-hidden="true"] { display: none; }
   .marquee { -webkit-mask-image: none; mask-image: none; }

@@ -127,7 +127,7 @@ html.htk-pinned .apply-fab{transform:translateY(160%) !important;pointer-events:
 .htk .rail::after{background:linear-gradient(90deg,#3B6BF5,#13A5A5);transform-origin:left;transform:scaleX(var(--pf,0))}
 .htk .rb{flex:1;min-width:0;display:grid;justify-items:center;gap:3px;position:relative;z-index:1}
 .htk .rb i{width:22px;height:22px;border-radius:50%;display:grid;place-items:center;font:600 .62rem/1 var(--mono);background:#fff;border:1.5px solid #D5DDEA;color:var(--mute);transition:background .3s,border-color .3s,color .3s,box-shadow .3s}
-.htk .rb span{font:600 .56rem/1.2 var(--mono);letter-spacing:.06em;text-transform:uppercase;color:var(--ink2);white-space:nowrap}
+.htk .rb span{font:600 .64rem/1.2 var(--mono);letter-spacing:.06em;text-transform:uppercase;color:var(--ink2);white-space:nowrap}
 .htk .rb.done i{background:var(--accent);border-color:var(--accent);color:#fff}
 .htk .rb.cur i{box-shadow:0 0 0 4px rgba(59,107,245,.24)}
 .htk .rb.cur span{color:var(--accent-deep)}

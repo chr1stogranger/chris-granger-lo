@@ -24,7 +24,7 @@
 .loan-card:hover h3 { color: var(--la-c); }
 .loan-card p { font-size: 0.8rem; color: var(--text-dark-secondary); line-height: 1.4; }
 .loan-tags { display: flex; flex-wrap: wrap; gap: 4px; }
-.loan-tags .program-tag { margin: 0; font-size: 0.56rem; padding: 2px 7px; white-space: nowrap; }
+.loan-tags .program-tag { margin: 0; font-size: 0.68rem; padding: 2px 7px; white-space: nowrap; }
 
 /* ---------- First-time buyer block (right half) ---------- */
 .fthb {
@@ -51,13 +51,13 @@
 .fthb-art { flex: 0 0 124px; border-radius: 14px; background: rgba(255,255,255,0.07); border: 1px solid rgba(255,255,255,0.1); display: flex; align-items: center; justify-content: center; }
 .fthb-art svg { width: 86%; height: auto; overflow: visible; }
 .fthb-body { display: flex; flex-direction: column; justify-content: center; min-width: 0; }
-.fthb-kicker { font-family: var(--mono); font-size: 0.58rem; font-weight: 600; text-transform: uppercase; letter-spacing: 1.8px; color: #7EF0D0; margin-bottom: 4px; }
+.fthb-kicker { font-family: var(--mono); font-size: 0.68rem; font-weight: 600; text-transform: uppercase; letter-spacing: 1.8px; color: #7EF0D0; margin-bottom: 4px; }
 .fthb-card h4 { font-size: 1.08rem; font-weight: 800; letter-spacing: -0.025em; color: #fff; margin-bottom: 5px; line-height: 1.2; }
 .fthb .fthb-card p { color: rgba(255,255,255,0.8); font-size: 0.8rem; line-height: 1.45; margin-bottom: 8px; }
 .fthb-card p strong { color: #fff; }
 .fthb-chips { display: flex; flex-wrap: wrap; gap: 5px; margin-bottom: 9px; }
 
-.fthb-chips span { white-space: nowrap; font-family: var(--mono); font-size: 0.58rem; letter-spacing: 0.3px; padding: 3px 9px; border-radius: var(--radius-full); background: rgba(255,255,255,0.1); border: 1px solid rgba(255,255,255,0.18); color: #fff; }
+.fthb-chips span { white-space: nowrap; font-family: var(--mono); font-size: 0.68rem; letter-spacing: 0.3px; padding: 3px 9px; border-radius: var(--radius-full); background: rgba(255,255,255,0.1); border: 1px solid rgba(255,255,255,0.18); color: #fff; }
 .fthb-actions { display: flex; gap: 8px; flex-wrap: wrap; }
 .fthb-btn { padding: 7px 15px; border-radius: var(--radius-full); font-weight: 700; font-size: 0.78rem; text-decoration: none; color: #fff; border: 1px solid rgba(255,255,255,0.35); cursor: pointer; transition: transform 0.3s cubic-bezier(0.16, 1, 0.3, 1), background 0.3s ease, box-shadow 0.3s ease; }
 .fthb-btn:hover { transform: translateY(-2px); background: rgba(255,255,255,0.12); color: #fff; }

@@ -517,6 +517,7 @@ a.reach-row:hover .reach-arrow { transform: translateX(4px); opacity: 1; }
 .reach-pill:hover { transform: translateY(-2px); box-shadow: 0 10px 22px -10px rgba(0,0,0,0.5); color: #14297A; }
 .reach-foot { font-family: var(--mono); font-size: 0.62rem; text-transform: uppercase; letter-spacing: 1.8px; color: rgba(255,255,255,0.55); }
 @media (max-width: 620px) { .reach-panel { padding: 26px 20px; } .reach-row-big .reach-value { font-size: 1.35rem; } }
+@media (max-width: 400px) { .reach-row-big .reach-value { font-size: 1.15rem; } }
 
 .contact-form-card {
   position: relative; background: linear-gradient(180deg, #FFFFFF 0%, #F6F9FF 100%); border: 1px solid var(--border); border-radius: var(--radius-xl);

@@ -546,7 +546,7 @@ export default function App() {
                 <li><a href="#newsletter" onClick={(e) => scrollTo('newsletter', e)} style={{cursor:'pointer'}}>Three Point Thursday</a></li>
                 <li><a href="#agents" onClick={(e) => scrollTo('agents', e)} style={{cursor:'pointer'}}>Agent Resources</a></li>
                 <li><a href="#contact" onClick={(e) => scrollTo('contact', e)} style={{cursor:'pointer'}}>Contact</a></li>
-                <li><a href={LINKS.book}>Book a Call</a></li>
+                <li><a href="/book/">Book a Call</a></li>
                 <li><a href="https://www.realstack.app/" target="_blank" rel="noopener">Built on RealStack</a></li>
               </ul>
             </div>

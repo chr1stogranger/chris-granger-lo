@@ -623,6 +623,10 @@ a.reach-row:hover .reach-arrow { transform: translateX(4px); opacity: 1; }
 /* Accessibility: visible focus ring for keyboard users */
 a:focus-visible, button:focus-visible, input:focus-visible, select:focus-visible, textarea:focus-visible { outline: 2px solid #3B6BF5; outline-offset: 2px; }
 
+/* Off-screen sections hold their animations (App.jsx toggles .anim-off); under reduced motion
+   the rule below removes the animations outright, so the two never disagree. */
+.anim-off * { animation-play-state: paused; }
+
 /* Respect reduced-motion preference */
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation: none !important; transition: none !important; }

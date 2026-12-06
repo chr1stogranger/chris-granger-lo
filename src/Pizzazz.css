@@ -94,14 +94,14 @@
 .state-chip { background: var(--bg-surface); border-color: var(--border); color: var(--text-secondary); transition: transform 0.35s cubic-bezier(0.34, 1.56, 0.64, 1), background 0.2s ease, color 0.2s ease, border-color 0.2s ease; cursor: default; }
 .state-chip:hover { transform: translateY(-4px) scale(1.15); background: var(--accent); border-color: var(--accent); color: #fff; }
 
-/* ---------- Blueprint and PricePoint frames: a slow moving edge and a soft glow ---------- */
+/* ---------- Blueprint and PricePoint frames: a rainbow edge and a soft glow. The edge used to
+   move, but animating the background of a box that holds an iframe repaints the frame on every
+   tick, so it holds still now. ---------- */
 .embed-placeholder.embed-glow {
   border: 2px solid transparent;
   background: linear-gradient(#fff, #fff) padding-box, linear-gradient(90deg, #10D0B7, #3B6BF5, #8B6CF6, #F08AE0, #10D0B7) border-box;
-  background-size: 100% 100%, 300% 100%; animation: edgeFlow 9s linear infinite;
   box-shadow: 0 40px 80px -48px rgba(43,79,206,0.6), 0 0 0 8px rgba(59,107,245,0.05);
 }
-@keyframes edgeFlow { to { background-position: 0 0, -300% 0; } }
 
 /* ---------- Newsletter ---------- */
 .newsletter-card { box-shadow: 0 30px 60px -44px rgba(43,79,206,0.5), var(--shadow-card); }

@@ -135,7 +135,16 @@ export default function App() {
       io.observe(el)
     })
     document.documentElement.classList.add('reveal-on')
-    return () => io.disconnect()
+    // Sections that have left the viewport pause their looping animations (sheens, auroras,
+    // the gliding reviews) so the page is not painting what nobody can see. Nothing starts
+    // with the class, so the first paint is unchanged; a section gets it only once it is
+    // fully off screen and loses it a little before it comes back.
+    const secs = [...document.querySelectorAll('#main > section')]
+    const so = new IntersectionObserver((entries) => {
+      entries.forEach(en => en.target.classList.toggle('anim-off', !en.isIntersecting))
+    }, { threshold: 0, rootMargin: '12% 0px 12% 0px' })
+    secs.forEach(el => so.observe(el))
+    return () => { io.disconnect(); so.disconnect() }
   }, [])
 
   const scrollTo = (id, e) => {

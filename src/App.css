@@ -123,6 +123,11 @@ textarea:focus-visible {
 .nav a:hover { color: var(--text-primary); }
 /* Eleven links: below 1180px the row needs tighter spacing to stay on one line (it fits down to about 1055px) */
 @media (max-width: 1180px) { .nav a { padding: 6px 7px; } }
+/* Below 1060px the row no longer fits, so the hamburger takes over (iPads included) */
+@media (max-width: 1060px) {
+  .nav { display: none; }
+  .mobile-menu-btn { display: block; }
+}
 .nav-cta {
   margin-left: 12px; padding: 7px 16px !important;
   border-radius: var(--radius-full) !important; color: #fff !important;
@@ -587,8 +592,6 @@ a.reach-row:hover .reach-arrow { transform: translateX(4px); opacity: 1; }
 @media (max-width: 768px) {
   /* Room under the footer so the floating Apply pill never covers the legal text */
   .footer { padding-bottom: 88px; }
-  .nav { display: none; }
-  .mobile-menu-btn { display: block; }
   .hero { padding: 96px 0 40px; }
   .hero h1 { font-size: 2.4rem; }
   .stats-row { grid-template-columns: repeat(2, 1fr); }

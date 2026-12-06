@@ -6,8 +6,9 @@
    reviews button above the rows stops both of them. Styles are in Pizzazz.css. */
 import { useEffect, useRef, useState } from 'react';
 
-// Pixels a second. Half of what the rows first shipped at (Chris 2026-12-06: too fast on a phone).
-const SPEED = { long: 13, short: 17 };
+// Pixels a second. Chris 2026-12-06: the first pace (26 and 33 on a phone) was too fast, half of it
+// (13 and 17) a little too slow, and the lower row's 17 was the closer of the two.
+const SPEED = { long: 20, short: 22 };
 
 const LONG = [
   { who: 'Lauren Z.', init: 'LZ', src: 'Google', text: "I was skeptical when my husband said 'you're going to love his spreadsheet.' I've never loved a spreadsheet in my life. But my skepticism was undeserved. Chris and his spreadsheet made home ownership feel achievable, and he's the reason I'm writing this as a brand new homeowner. He was kind, patient, and left nothing unexplained." },

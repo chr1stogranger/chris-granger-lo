@@ -38,13 +38,15 @@
 /* ---------- Reviews marquee ---------- */
 .reviews-section { overflow: hidden; }
 .reviews-section .section-header { margin-bottom: 32px; }
-.marquee {
-  display: flex; flex-direction: column; gap: 16px; padding: 8px 0 12px;
-  -webkit-mask-image: linear-gradient(90deg, transparent 0, #000 7%, #000 93%, transparent 100%);
-  mask-image: linear-gradient(90deg, transparent 0, #000 7%, #000 93%, transparent 100%);
-}
+/* The rows are always painted: they are not part of the scroll-in effect, and the soft edges are two
+   overlays, never a mask. On an iPhone a mask (or a fading parent) over rows that are already moving
+   left the cards blank for a long while (Chris 2026-12-05). */
+.marquee { position: relative; display: flex; flex-direction: column; gap: 16px; padding: 8px 0 12px; }
+.marquee::before, .marquee::after { content: ''; position: absolute; top: 0; bottom: 0; width: 7%; z-index: 2; pointer-events: none; }
+.marquee::before { left: 0; background: linear-gradient(90deg, #fff, rgba(255,255,255,0)); }
+.marquee::after { right: 0; background: linear-gradient(270deg, #fff, rgba(255,255,255,0)); }
 .mq-row { overflow: hidden; }
-.mq-track { display: flex; width: max-content; animation: mqSlide 70s linear infinite; }
+.mq-track { display: flex; width: max-content; will-change: transform; animation: mqSlide 70s linear infinite; }
 .mq-reverse .mq-track { animation-direction: reverse; animation-duration: 55s; }
 .mq-row:hover .mq-track, .mq-row:active .mq-track, .mq-row:focus-within .mq-track, .mq-paused .mq-track { animation-play-state: paused; }
 /* The Pause reviews pill above the rows */
@@ -156,9 +158,21 @@
   .about-photo { max-width: 460px; margin: 0 auto; width: 100%; }
 }
 @media (max-width: 620px) {
-  .mq-card { flex-basis: 270px; padding: 18px 20px; }
-  .mq-card-big { flex-basis: 320px; }
-  .mq-card-big .review-text { font-size: 0.88rem; }
+  /* Phones: the heading and the first reviews share one screen. Wider, tighter cards keep the long row short. */
+  .section.reviews-section { padding: 36px 0 48px; }
+  .reviews-section .section-header { margin-bottom: 14px; }
+  .reviews-section .section-header h2 { margin-bottom: 0; }
+  .mq-controls { margin: 0 0 8px; }
+  .marquee { gap: 12px; padding: 4px 0 8px; }
+  .marquee::before, .marquee::after { width: 14px; }
+  .mq-set { gap: 12px; padding-right: 12px; }
+  .marquee .mq-card { flex-basis: 286px; padding: 14px 16px; border-radius: 18px; }
+  .marquee .mq-card-big { flex-basis: min(86vw, 372px); }
+  .marquee .mq-card .review-stars { margin-bottom: 8px; }
+  .marquee .mq-card .review-text { margin-bottom: 12px; line-height: 1.5; }
+  .marquee .review-card.featured .review-text { font-size: 0.86rem; }
+  .review-links { margin-top: 18px; gap: 8px; }
+  .reviews-section .review-links .btn { padding: 10px 16px; font-size: 0.82rem; }
   .mq-track { animation-duration: 60s; }
   .tpt-points { grid-template-columns: 1fr; }
   .about-chip-a { left: 8px; bottom: 14px; }
@@ -171,5 +185,5 @@
   .mq-controls { display: none; }
   .mq-row { overflow-x: auto; }
   .mq-set[aria-hidden="true"] { display: none; }
-  .marquee { -webkit-mask-image: none; mask-image: none; }
+  .marquee::before, .marquee::after { display: none; }
 }

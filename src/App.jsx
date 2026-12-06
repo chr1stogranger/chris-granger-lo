@@ -79,8 +79,9 @@ function Stat({ to, decimals = 0, suffix = '' }) {
 }
 
 // Blocks that rise into place the first time they scroll into view (Pizzazz.css, .rv).
+// The review rows (.marquee) are left out on purpose: hidden until revealed, they stayed blank on an iPhone.
 // Chosen here by selector so the markup stays clean; siblings come in one after another.
-const REVEAL = '.section-header, .marquee, .review-links, .cta-section .container, .about-photo, .about-copy, .loan-card, .fthb, #calculator > .container, #pricepoint > .container, .embed-placeholder, .newsletter-card, .feature-card, .apply-hero, .talk-head, .call-card, .reach-panel, .contact-form-card'
+const REVEAL = '.section-header, .review-links, .cta-section .container, .about-photo, .about-copy, .loan-card, .fthb, #calculator > .container, #pricepoint > .container, .embed-placeholder, .newsletter-card, .feature-card, .apply-hero, .talk-head, .call-card, .reach-panel, .contact-form-card'
 
 export default function App() {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false)

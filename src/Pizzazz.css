@@ -162,6 +162,7 @@
   .section.reviews-section { padding: 36px 0 48px; }
   .reviews-section .section-header { margin-bottom: 14px; }
   .reviews-section .section-header h2 { margin-bottom: 0; }
+  .mq-controls { margin: 0 0 8px; }
   .marquee { gap: 12px; padding: 4px 0 8px; }
   .marquee::before, .marquee::after { width: 14px; }
   .mq-set { gap: 12px; padding-right: 12px; }

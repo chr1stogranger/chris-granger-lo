@@ -22,9 +22,10 @@
 
 /* While the stage is pinned it gets the whole window: the fixed header and the floating
    Apply pill step aside (helloScene.js sets .htk-pinned on <html>). */
-.header{transition:transform .35s cubic-bezier(.16,1,.3,1)}
-html.htk-pinned .header{transform:translateY(-102%)}
-html.htk-pinned .apply-fab{transform:translateY(160%) !important;pointer-events:none}
+.header{transition:transform .35s cubic-bezier(.16,1,.3,1),visibility 0s 0s}
+html.htk-pinned .header{transform:translateY(-102%);visibility:hidden;transition:transform .35s cubic-bezier(.16,1,.3,1),visibility 0s .35s}
+/* the pill sets its own transition inline, so this one needs !important for the slide to finish before it hides */
+html.htk-pinned .apply-fab{transform:translateY(160%) !important;pointer-events:none;visibility:hidden;transition:transform .35s cubic-bezier(.16,1,.3,1),visibility 0s .35s !important}
 
 /* ── section head: the site's own .section-header, plus the play button ── */
 .htk .section-header{margin-bottom:28px}
@@ -121,13 +122,15 @@ html.htk-pinned .apply-fab{transform:translateY(160%) !important;pointer-events:
 @keyframes htk-bob{0%,100%{transform:translateY(0)}50%{transform:translateY(-6px)}}
 /* rail, caption and play control sit on the sky as glass */
 .htk .rail,.htk .cap,.htk .fab{display:none}
+/* with reduced motion there is nothing to play, so the Watch it build button and its hint stay out */
+.htk:not(.armed) .section-header + .acts{display:none}
 .htk.armed .rail{display:flex;position:absolute;z-index:4;top:12px;left:12px;right:12px;margin-inline:auto;max-width:640px;padding:8px 10px 7px;border-radius:20px;
   background:rgba(255,255,255,.74);-webkit-backdrop-filter:blur(16px) saturate(160%);backdrop-filter:blur(16px) saturate(160%);border:1px solid rgba(255,255,255,.85);box-shadow:0 10px 26px -14px rgba(11,37,69,.4)}
 .htk .rail::before,.htk .rail::after{content:"";position:absolute;top:18px;left:calc(10px + (100% - 20px) / 16);right:calc(10px + (100% - 20px) / 16);height:2px;border-radius:2px;background:#D5DDEA}
 .htk .rail::after{background:linear-gradient(90deg,#3B6BF5,#13A5A5);transform-origin:left;transform:scaleX(var(--pf,0))}
 .htk .rb{flex:1;min-width:0;display:grid;justify-items:center;gap:3px;position:relative;z-index:1}
 .htk .rb i{width:22px;height:22px;border-radius:50%;display:grid;place-items:center;font:600 .62rem/1 var(--mono);background:#fff;border:1.5px solid #D5DDEA;color:var(--mute);transition:background .3s,border-color .3s,color .3s,box-shadow .3s}
-.htk .rb span{font:600 .56rem/1.2 var(--mono);letter-spacing:.06em;text-transform:uppercase;color:var(--ink2);white-space:nowrap}
+.htk .rb span{font:600 .64rem/1.2 var(--mono);letter-spacing:.06em;text-transform:uppercase;color:var(--ink2);white-space:nowrap}
 .htk .rb.done i{background:var(--accent);border-color:var(--accent);color:#fff}
 .htk .rb.cur i{box-shadow:0 0 0 4px rgba(59,107,245,.24)}
 .htk .rb.cur span{color:var(--accent-deep)}

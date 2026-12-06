@@ -1,6 +1,8 @@
 /* Client reviews as two rows that glide side to side in opposite directions.
    Each row holds its cards twice so the loop has no seam; the copy is hidden from
-   screen readers. Hovering or touching a row pauses it. Styles are in Pizzazz.css. */
+   screen readers. Hovering or touching a row pauses it, and a Pause reviews button
+   above the rows stops both of them. Styles are in Pizzazz.css. */
+import { useState } from 'react';
 
 const LONG = [
   { who: 'Lauren Z.', init: 'LZ', src: 'Google', text: "I was skeptical when my husband said 'you're going to love his spreadsheet.' I've never loved a spreadsheet in my life. But my skepticism was undeserved. Chris and his spreadsheet made home ownership feel achievable, and he's the reason I'm writing this as a brand new homeowner. He was kind, patient, and left nothing unexplained." },
@@ -43,6 +45,7 @@ function Row({ items, big, reverse }) {
 }
 
 export default function Reviews({ links }) {
+  const [paused, setPaused] = useState(false);
   return (
     <section className="section reviews-section" id="reviews">
       <div className="container">
@@ -51,8 +54,13 @@ export default function Reviews({ links }) {
           <div className="glow-line"></div>
           <h2><span className="shine-text">300+</span> five-star reviews.</h2>
         </div>
+        <div className="mq-controls">
+          <button type="button" className="mq-toggle" aria-pressed={paused} onClick={() => setPaused(p => !p)}>
+            {paused ? 'Play reviews' : 'Pause reviews'}
+          </button>
+        </div>
       </div>
-      <div className="marquee">
+      <div className={`marquee${paused ? ' mq-paused' : ''}`}>
         <Row items={LONG} big />
         <Row items={SHORT} reverse />
       </div>

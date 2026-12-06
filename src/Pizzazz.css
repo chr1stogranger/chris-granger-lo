@@ -48,7 +48,11 @@
 .mq-row { overflow: hidden; }
 .mq-track { display: flex; width: max-content; will-change: transform; animation: mqSlide 70s linear infinite; }
 .mq-reverse .mq-track { animation-direction: reverse; animation-duration: 55s; }
-.mq-row:hover .mq-track, .mq-row:active .mq-track, .mq-row:focus-within .mq-track { animation-play-state: paused; }
+.mq-row:hover .mq-track, .mq-row:active .mq-track, .mq-row:focus-within .mq-track, .mq-paused .mq-track { animation-play-state: paused; }
+/* The Pause reviews pill above the rows */
+.mq-controls { display: flex; justify-content: center; margin: -14px 0 6px; }
+.mq-toggle { font-family: var(--mono); font-size: 0.68rem; font-weight: 600; letter-spacing: 1.2px; text-transform: uppercase; padding: 7px 16px; border-radius: var(--radius-full); border: 1px solid var(--border); background: #fff; color: var(--text-secondary); cursor: pointer; transition: color 0.2s ease, border-color 0.2s ease; }
+.mq-toggle:hover, .mq-toggle[aria-pressed="true"] { color: var(--text-primary); border-color: var(--accent); }
 .mq-set { display: flex; gap: 16px; padding-right: 16px; align-items: stretch; }
 @keyframes mqSlide { to { transform: translateX(-50%); } }
 .mq-card { flex: 0 0 320px; margin: 0; display: flex; flex-direction: column; padding: 22px 24px; border-radius: 22px; transition: transform 0.45s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.4s ease, border-color 0.3s ease; }
@@ -92,14 +96,14 @@
 .state-chip { background: var(--bg-surface); border-color: var(--border); color: var(--text-secondary); transition: transform 0.35s cubic-bezier(0.34, 1.56, 0.64, 1), background 0.2s ease, color 0.2s ease, border-color 0.2s ease; cursor: default; }
 .state-chip:hover { transform: translateY(-4px) scale(1.15); background: var(--accent); border-color: var(--accent); color: #fff; }
 
-/* ---------- Blueprint and PricePoint frames: a slow moving edge and a soft glow ---------- */
+/* ---------- Blueprint and PricePoint frames: a rainbow edge and a soft glow. The edge used to
+   move, but animating the background of a box that holds an iframe repaints the frame on every
+   tick, so it holds still now. ---------- */
 .embed-placeholder.embed-glow {
   border: 2px solid transparent;
   background: linear-gradient(#fff, #fff) padding-box, linear-gradient(90deg, #10D0B7, #3B6BF5, #8B6CF6, #F08AE0, #10D0B7) border-box;
-  background-size: 100% 100%, 300% 100%; animation: edgeFlow 9s linear infinite;
   box-shadow: 0 40px 80px -48px rgba(43,79,206,0.6), 0 0 0 8px rgba(59,107,245,0.05);
 }
-@keyframes edgeFlow { to { background-position: 0 0, -300% 0; } }
 
 /* ---------- Newsletter ---------- */
 .newsletter-card { box-shadow: 0 30px 60px -44px rgba(43,79,206,0.5), var(--shadow-card); }
@@ -175,8 +179,9 @@
   .newsletter-card { padding: 32px 20px; }
 }
 
-/* No motion: the review rows become rows you scroll by hand */
+/* No motion: the review rows become rows you scroll by hand, so there is nothing to pause */
 @media (prefers-reduced-motion: reduce) {
+  .mq-controls { display: none; }
   .mq-row { overflow-x: auto; }
   .mq-set[aria-hidden="true"] { display: none; }
   .marquee::before, .marquee::after { display: none; }

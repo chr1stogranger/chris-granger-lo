@@ -113,7 +113,7 @@ export default function App() {
   useEffect(() => {
     if (!window.matchMedia('(hover: hover)').matches) return
     const onMove = (e) => {
-      const card = e.target.closest && e.target.closest('.feature-card, .program-card')
+      const card = e.target.closest && e.target.closest('.feature-card, .loan-card')
       if (!card) return
       const r = card.getBoundingClientRect()
       card.style.setProperty('--px', `${Math.round(e.clientX - r.left)}px`)
@@ -136,7 +136,16 @@ export default function App() {
       io.observe(el)
     })
     document.documentElement.classList.add('reveal-on')
-    return () => io.disconnect()
+    // Sections that have left the viewport pause their looping animations (sheens, auroras,
+    // the gliding reviews) so the page is not painting what nobody can see. Nothing starts
+    // with the class, so the first paint is unchanged; a section gets it only once it is
+    // fully off screen and loses it a little before it comes back.
+    const secs = [...document.querySelectorAll('#main > section')]
+    const so = new IntersectionObserver((entries) => {
+      entries.forEach(en => en.target.classList.toggle('anim-off', !en.isIntersecting))
+    }, { threshold: 0, rootMargin: '12% 0px 12% 0px' })
+    secs.forEach(el => so.observe(el))
+    return () => { io.disconnect(); so.disconnect() }
   }, [])
 
   const scrollTo = (id, e) => {
@@ -547,7 +556,7 @@ export default function App() {
                 <li><a href="#newsletter" onClick={(e) => scrollTo('newsletter', e)} style={{cursor:'pointer'}}>Three Point Thursday</a></li>
                 <li><a href="#agents" onClick={(e) => scrollTo('agents', e)} style={{cursor:'pointer'}}>Agent Resources</a></li>
                 <li><a href="#contact" onClick={(e) => scrollTo('contact', e)} style={{cursor:'pointer'}}>Contact</a></li>
-                <li><a href={LINKS.book}>Book a Call</a></li>
+                <li><a href="/book/">Book a Call</a></li>
                 <li><a href="https://www.realstack.app/" target="_blank" rel="noopener">Built on RealStack</a></li>
               </ul>
             </div>

@@ -112,7 +112,7 @@ export default function App() {
   useEffect(() => {
     if (!window.matchMedia('(hover: hover)').matches) return
     const onMove = (e) => {
-      const card = e.target.closest && e.target.closest('.feature-card, .program-card')
+      const card = e.target.closest && e.target.closest('.feature-card, .loan-card')
       if (!card) return
       const r = card.getBoundingClientRect()
       card.style.setProperty('--px', `${Math.round(e.clientX - r.left)}px`)

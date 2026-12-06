@@ -46,15 +46,13 @@
 .marquee::before { left: 0; background: linear-gradient(90deg, #fff, rgba(255,255,255,0)); }
 .marquee::after { right: 0; background: linear-gradient(270deg, #fff, rgba(255,255,255,0)); }
 .mq-row { overflow: hidden; }
-.mq-track { display: flex; width: max-content; will-change: transform; animation: mqSlide 70s linear infinite; }
-.mq-reverse .mq-track { animation-direction: reverse; animation-duration: 55s; }
-.mq-row:hover .mq-track, .mq-row:active .mq-track, .mq-row:focus-within .mq-track, .mq-paused .mq-track { animation-play-state: paused; }
+/* Reviews.jsx moves the track (a transform set each frame), so there is no CSS animation here. */
+.mq-track { display: flex; width: max-content; will-change: transform; }
 /* The Pause reviews pill above the rows */
 .mq-controls { display: flex; justify-content: center; margin: -14px 0 6px; }
 .mq-toggle { font-family: var(--mono); font-size: 0.68rem; font-weight: 600; letter-spacing: 1.2px; text-transform: uppercase; padding: 7px 16px; border-radius: var(--radius-full); border: 1px solid var(--border); background: #fff; color: var(--text-secondary); cursor: pointer; transition: color 0.2s ease, border-color 0.2s ease; }
 .mq-toggle:hover, .mq-toggle[aria-pressed="true"] { color: var(--text-primary); border-color: var(--accent); }
 .mq-set { display: flex; gap: 16px; padding-right: 16px; align-items: stretch; }
-@keyframes mqSlide { to { transform: translateX(-50%); } }
 .mq-card { flex: 0 0 320px; margin: 0; display: flex; flex-direction: column; padding: 22px 24px; border-radius: 22px; transition: transform 0.45s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.4s ease, border-color 0.3s ease; }
 .mq-card-big { flex-basis: 460px; background: linear-gradient(180deg, #FFFFFF 0%, #F5F8FF 100%); }
 .mq-card .review-text { flex: 1; }
@@ -173,7 +171,6 @@
   .marquee .review-card.featured .review-text { font-size: 0.86rem; }
   .review-links { margin-top: 18px; gap: 8px; }
   .reviews-section .review-links .btn { padding: 10px 16px; font-size: 0.82rem; }
-  .mq-track { animation-duration: 60s; }
   .tpt-points { grid-template-columns: 1fr; }
   .about-chip-a { left: 8px; bottom: 14px; }
   .about-chip-b { right: 8px; top: 14px; }

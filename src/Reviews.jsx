@@ -1,8 +1,13 @@
 /* Client reviews as two rows that glide side to side in opposite directions.
-   Each row holds its cards twice so the loop has no seam; the copy is hidden from
-   screen readers. Hovering or touching a row pauses it, and a Pause reviews button
-   above the rows stops both of them. Styles are in Pizzazz.css. */
-import { useState } from 'react';
+   Each row holds enough copies of its cards to fill any screen plus one more, so there
+   is never a gap; the copies are hidden from screen readers. A script moves the rows
+   (SPEED, in pixels a second), not a CSS animation: on an iPhone a long strip moved by
+   CSS came up blank in places. Hovering or touching a row pauses it, and a Pause
+   reviews button above the rows stops both of them. Styles are in Pizzazz.css. */
+import { useEffect, useRef, useState } from 'react';
+
+// Pixels a second. Half of what the rows first shipped at (Chris 2026-12-06: too fast on a phone).
+const SPEED = { long: 13, short: 17 };
 
 const LONG = [
   { who: 'Lauren Z.', init: 'LZ', src: 'Google', text: "I was skeptical when my husband said 'you're going to love his spreadsheet.' I've never loved a spreadsheet in my life. But my skepticism was undeserved. Chris and his spreadsheet made home ownership feel achievable, and he's the reason I'm writing this as a brand new homeowner. He was kind, patient, and left nothing unexplained." },
@@ -33,12 +38,76 @@ function Card({ r, big }) {
   );
 }
 
-function Row({ items, big, reverse }) {
+function Row({ items, big, reverse, speed, paused }) {
+  const rowRef = useRef(null);
+  const trackRef = useRef(null);
+  const setRef = useRef(null);
+  const live = useRef({ x: 0, paused: false, sync: null });
+  const [copies, setCopies] = useState(2);
+
+  useEffect(() => {
+    const row = rowRef.current, track = trackRef.current, set = setRef.current;
+    if (!row || !track || !set || !('ResizeObserver' in window)) return;
+    const st = live.current;
+    let w = 0;
+    // One set of cards is the loop length. The row needs a full extra set past the screen's width.
+    const measure = () => {
+      w = set.getBoundingClientRect().width;
+      if (w > 0) setCopies(Math.max(2, Math.ceil(row.clientWidth / w) + 1));
+    };
+    const ro = new ResizeObserver(measure);
+    ro.observe(row); ro.observe(set);
+    // Reduced motion: nothing moves, and Pizzazz.css turns the row into one you scroll by hand.
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return () => ro.disconnect();
+
+    let raf = 0, last = 0, onScreen = false, held = false;
+    const tick = (t) => {
+      raf = requestAnimationFrame(tick);
+      const dt = last ? Math.min(t - last, 64) : 0; // a long pause between frames never makes the row jump
+      last = t;
+      if (!w) return;
+      st.x = (st.x + speed * dt / 1000) % w;
+      track.style.transform = `translate3d(${(reverse ? st.x - w : -st.x).toFixed(2)}px,0,0)`;
+    };
+    const sync = () => {
+      const run = onScreen && !held && !st.paused;
+      if (run && !raf) { last = 0; raf = requestAnimationFrame(tick); }
+      else if (!run && raf) { cancelAnimationFrame(raf); raf = 0; }
+    };
+    st.sync = sync;
+    const io = new IntersectionObserver(([en]) => { onScreen = en.isIntersecting; sync(); }, { rootMargin: '120px 0px' });
+    io.observe(row);
+    const hold = (v) => () => { held = v; sync(); };
+    const enter = (e) => { if (e.pointerType === 'mouse') { held = true; sync(); } };
+    const leave = hold(false), touch = hold(true);
+    row.addEventListener('pointerenter', enter);
+    row.addEventListener('pointerleave', leave);
+    row.addEventListener('touchstart', touch, { passive: true });
+    row.addEventListener('touchend', leave);
+    row.addEventListener('touchcancel', leave);
+    return () => {
+      cancelAnimationFrame(raf); st.sync = null; ro.disconnect(); io.disconnect();
+      row.removeEventListener('pointerenter', enter);
+      row.removeEventListener('pointerleave', leave);
+      row.removeEventListener('touchstart', touch);
+      row.removeEventListener('touchend', leave);
+      row.removeEventListener('touchcancel', leave);
+    };
+  }, [reverse, speed]);
+
+  useEffect(() => {
+    live.current.paused = paused;
+    if (live.current.sync) live.current.sync();
+  }, [paused]);
+
   return (
-    <div className={`mq-row${reverse ? ' mq-reverse' : ''}`}>
-      <div className="mq-track">
-        <div className="mq-set">{items.map(r => <Card key={r.who} r={r} big={big} />)}</div>
-        <div className="mq-set" aria-hidden="true">{items.map(r => <Card key={r.who} r={r} big={big} />)}</div>
+    <div className="mq-row" ref={rowRef}>
+      <div className="mq-track" ref={trackRef}>
+        {Array.from({ length: copies }, (_, i) => (
+          <div className="mq-set" key={i} ref={i === 0 ? setRef : undefined} aria-hidden={i > 0 ? 'true' : undefined}>
+            {items.map(r => <Card key={r.who} r={r} big={big} />)}
+          </div>
+        ))}
       </div>
     </div>
   );
@@ -60,9 +129,9 @@ export default function Reviews({ links }) {
           </button>
         </div>
       </div>
-      <div className={`marquee${paused ? ' mq-paused' : ''}`}>
-        <Row items={LONG} big />
-        <Row items={SHORT} reverse />
+      <div className="marquee">
+        <Row items={LONG} big speed={SPEED.long} paused={paused} />
+        <Row items={SHORT} reverse speed={SPEED.short} paused={paused} />
       </div>
       <div className="container">
         <div className="review-links">

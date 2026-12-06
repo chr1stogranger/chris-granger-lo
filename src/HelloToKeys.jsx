@@ -52,7 +52,7 @@ function HelloToKeys({ applyUrl, callUrl }) {
 
         <div className="track">
           <div className="stage">
-            <div className="scene" role="img" aria-label="An isometric house built in eight stages on a floating lot, from an empty lot at dawn to a finished home with the lights on, as the mortgage process moves from your application to closing day and beyond.">
+            <div className="scene">
               <div className="stars" aria-hidden="true"></div>
               <div className="sun" aria-hidden="true"></div>
               <div className="moon" aria-hidden="true"></div>
@@ -60,7 +60,7 @@ function HelloToKeys({ applyUrl, callUrl }) {
               <svg className="hills far" viewBox="0 0 1200 300" preserveAspectRatio="none" aria-hidden="true" focusable="false"><path d="M0 170C150 110 300 150 450 130S760 80 900 135S1100 110 1200 150V300H0Z" style={{ fill: 'var(--h1,#C9DAF3)' }} /></svg>
               <svg className="bridge" viewBox="0 0 200 80" aria-hidden="true" focusable="false"></svg>
               <svg className="hills near" viewBox="0 0 1200 300" preserveAspectRatio="none" aria-hidden="true" focusable="false"><path d="M0 215C180 170 330 215 520 195S820 150 1000 200S1140 190 1200 205V300H0Z" style={{ fill: 'var(--h2,#A8C3EA)' }} /><path d="M0 258C200 228 380 265 600 248S960 225 1200 253V300H0Z" style={{ fill: 'var(--h3,#8DAEE0)' }} /></svg>
-              <div className="diorama" aria-hidden="true">
+              <div className="diorama" role="img" aria-label="An isometric house built in eight stages on a floating lot, from an empty lot at dawn to a finished home with the lights on, as the mortgage process moves from your application to closing day and beyond.">
                 <svg className="iso" viewBox="96 22 468 428" focusable="false">
                   <defs><radialGradient id="htk-shade"><stop offset="0" stopColor="#0B2545" stopOpacity=".3" /><stop offset="1" stopColor="#0B2545" stopOpacity="0" /></radialGradient></defs>
                   <ellipse className="shadow" cx="330" cy="430" rx="205" ry="17" fill="url(#htk-shade)" />

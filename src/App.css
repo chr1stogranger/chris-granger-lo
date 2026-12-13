@@ -266,32 +266,6 @@ textarea:focus-visible {
 }
 .stats-row p { font-family: var(--mono); font-size: 0.65rem; color: var(--text-secondary); text-transform: uppercase; letter-spacing: 2px; font-weight: 500; }
 
-.bento { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1px; background: var(--border); border-radius: var(--radius-xl); overflow: hidden; border: 1px solid var(--border); box-shadow: var(--shadow-card); }
-.bento-item {
-  background: var(--bg-card); padding: 32px; transition: all 0.3s ease;
-  position: relative; overflow: hidden;
-}
-.bento-item:hover { background: var(--bg-card-hover); }
-.bento-item.span-2 { grid-column: span 2; }
-.bento-icon {
-  width: 44px; height: 44px; border-radius: 12px; display: flex;
-  align-items: center; justify-content: center;
-  margin-bottom: 20px; border: 1px solid var(--border);
-}
-.bento-item h3 { font-size: 1.05rem; font-weight: 700; margin-bottom: 8px; letter-spacing: -0.02em; }
-.bento-item p { font-size: 0.85rem; color: var(--text-secondary); line-height: 1.6; }
-.bento-item .card-link {
-  display: inline-flex; align-items: center; gap: 4px; margin-top: 16px;
-  font-size: 0.8rem; font-weight: 600; color: var(--accent-light);
-}
-.bento-item .card-link:hover { gap: 8px; }
-.bento-item::after {
-  content: ''; position: absolute; top: -50%; left: -50%; width: 200%; height: 200%;
-  background: radial-gradient(circle at center, rgba(59,107,245,0.06) 0%, transparent 50%);
-  opacity: 0; transition: opacity 0.4s ease; pointer-events: none;
-}
-.bento-item:hover::after { opacity: 1; }
-
 .section { padding: 80px 0; position: relative; }
 .section-header { text-align: center; max-width: 680px; margin: 0 auto 44px; }
 .section-header h2 { font-size: 2.8rem; font-weight: 800; margin-bottom: 16px; letter-spacing: -0.04em; color: var(--text-primary); }
@@ -349,7 +323,6 @@ textarea:focus-visible {
 .feature-card h3 { font-size: 0.95rem; font-weight: 700; margin-bottom: 8px; letter-spacing: -0.01em; }
 .feature-card p { font-size: 0.82rem; color: var(--text-muted); line-height: 1.6; }
 
-.review-row { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
 .review-card {
   background: var(--bg-card); border: 1px solid var(--border); border-radius: var(--radius-lg);
   padding: 28px; transition: all 0.3s ease; box-shadow: var(--shadow-card);
@@ -363,16 +336,11 @@ textarea:focus-visible {
 .review-source { font-family: var(--mono); font-size: 0.62rem; color: var(--text-muted); }
 
 /* Featured review spotlight */
-.review-featured-row { display: grid; grid-template-columns: repeat(2, 1fr); gap: 16px; margin-bottom: 32px; }
 .review-card.featured {
   background: var(--bg-card);
   border-color: rgba(59,107,245,0.30);
 }
 .review-card.featured:hover { border-color: var(--accent); }
-.review-featured-label {
-  font-family: var(--mono); font-size: 0.6rem; font-weight: 600; text-transform: uppercase;
-  letter-spacing: 2px; color: var(--accent-light); /* 5.75:1 on the card; --accent was 3.73:1 at 0.6rem */ margin-bottom: 12px;
-}
 .review-card.featured .review-text { font-size: 0.98rem; line-height: 1.7; color: var(--text-primary); }
 .review-card.featured .review-avatar { width: 34px; height: 34px; font-size: 0.68rem; }
 .review-card.featured .review-author { font-size: 0.85rem; }
@@ -381,13 +349,6 @@ textarea:focus-visible {
 .light-section h2 { color: var(--text-dark); }
 .light-section p { color: var(--text-dark-secondary); }
 .light-section .label { border-color: rgba(59,107,245,0.3); background: rgba(59,107,245,0.06); color: var(--accent); }
-.program-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px; }
-.program-card {
-  background: var(--bg-offwhite); border: 1px solid var(--border-light);
-  border-radius: var(--radius-lg); padding: 28px;
-}
-.program-card h3 { font-size: 0.95rem; font-weight: 700; margin-bottom: 6px; display: flex; align-items: center; gap: 8px; color: var(--text-dark); letter-spacing: -0.01em; }
-.program-card p { font-size: 0.82rem; color: var(--text-dark-secondary); margin-bottom: 12px; line-height: 1.55; }
 .program-tag { font-family: var(--mono); font-size: 0.62rem; color: var(--text-dark-secondary); background: #fff; border: 1px solid var(--border-light); padding: 3px 8px; border-radius: var(--radius-full); display: inline-block; margin-right: 4px; margin-bottom: 4px; }
 
 .cta-section { padding: 88px 0; text-align: center; position: relative; overflow: hidden; }
@@ -474,15 +435,6 @@ textarea:focus-visible {
 }
 
 .contact-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 32px; }
-.contact-side { display: flex; flex-direction: column; gap: 12px; }
-.contact-card {
-  background: var(--bg-card); border: 1px solid var(--border); border-radius: var(--radius-lg);
-  padding: 24px; transition: all 0.2s ease; box-shadow: var(--shadow-card);
-}
-.contact-card:hover { border-color: var(--border-hover); }
-.contact-card h3 { font-size: 0.82rem; font-weight: 700; margin-bottom: 8px; letter-spacing: -0.01em; }
-.contact-card p, .contact-card a:not(.btn) { font-size: 0.82rem; color: var(--text-secondary); }
-.contact-card a:not(.btn):hover { color: var(--accent-light); }
 /* Direct line panel beside the message form */
 .reach-panel {
   position: relative; isolation: isolate; overflow: hidden; display: flex; flex-direction: column; gap: 26px;
@@ -584,9 +536,7 @@ a.reach-row:hover .reach-arrow { transform: translateX(4px); opacity: 1; }
 
 @media (max-width: 1024px) {
   .hero h1 { font-size: 3.2rem; }
-  .bento { grid-template-columns: 1fr 1fr; }
-  .bento-item.span-2 { grid-column: span 1; }
-  .feature-grid, .review-row { grid-template-columns: repeat(2, 1fr); }
+  .feature-grid { grid-template-columns: repeat(2, 1fr); }
   .footer-grid { grid-template-columns: 1fr 1fr; }
   .contact-grid, .about-grid-v3 { grid-template-columns: 1fr; }
 }
@@ -600,8 +550,7 @@ a.reach-row:hover .reach-arrow { transform: translateX(4px); opacity: 1; }
   .stats-row > div:nth-child(even) { border-left: 1px solid rgba(11,37,69,0.08); }
   .stats-row > div:nth-child(n+3) { border-top: 1px solid rgba(11,37,69,0.08); padding-top: 16px; }
   .stats-row > div:nth-child(-n+2) { padding-bottom: 16px; }
-  .bento, .feature-grid, .review-row, .review-featured-row, .program-grid { grid-template-columns: 1fr; }
-  .bento-item.span-2 { grid-column: span 1; }
+  .feature-grid { grid-template-columns: 1fr; }
   .section { padding: 64px 0; }
   .section-header h2 { font-size: 2rem; }
   .footer-grid { grid-template-columns: 1fr; }

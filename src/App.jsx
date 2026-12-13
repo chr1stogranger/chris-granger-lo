@@ -184,7 +184,7 @@ export default function App() {
             <span className="logo-divider">/</span>
             <span className="logo-sub">Mortgage</span>
           </a>
-          <nav className="nav">
+          <nav className="nav" aria-label="Primary">
             <a href="#how" onClick={(e) => scrollTo('how', e)}>Process</a>
             <a href="#reviews" onClick={(e) => scrollTo('reviews', e)}>Reviews</a>
             <a href="#about" onClick={(e) => scrollTo('about', e)}>About</a>
@@ -210,7 +210,7 @@ export default function App() {
         {mobileMenuOpen && (
           <div id="mobile-menu" style={{background:'var(--bg-elevated)',borderBottom:'1px solid var(--border)',padding:'16px 24px',display:'flex',flexDirection:'column',gap:'12px'}}>
             {['how','reviews','about','loans','highcost','calculator','pricepoint','newsletter','agents'].map(id => (
-              <a key={id} href={`#${id}`} onClick={(e) => scrollTo(id, e)} style={{color:'var(--text-secondary)',fontSize:'0.9rem',cursor:'pointer',textTransform:'capitalize'}}>{id === 'loans' ? 'Programs' : id === 'highcost' ? 'Credits' : id === 'how' ? 'Process' : id}</a>
+              <a key={id} href={`#${id}`} onClick={(e) => scrollTo(id, e)} style={{color:'var(--text-secondary)',fontSize:'0.9rem',cursor:'pointer',textTransform:'capitalize'}}>{id === 'pricepoint' ? 'PricePoint' : id === 'loans' ? 'Programs' : id === 'highcost' ? 'Credits' : id === 'how' ? 'Process' : id}</a>
             ))}
             <a href="/learn/" style={{color:'var(--accent-light)',fontSize:'0.9rem'}}>Learn</a>
             <a href="#contact" onClick={(e) => { setMobileMenuOpen(false); scrollTo('contact', e); }} className="btn btn-accent" style={{marginTop:'8px',textAlign:'center'}}>Get Started</a>

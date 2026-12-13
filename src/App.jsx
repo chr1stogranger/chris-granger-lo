@@ -85,7 +85,7 @@ const REVEAL = '.section-header, .review-links, .cta-section .container, .about-
 
 export default function App() {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false)
-  const [formData, setFormData] = useState({ name: '', email: '', phone: '', interest: 'Buying a Home', message: '', company: '' }) // company = honeypot
+  const [formData, setFormData] = useState({ name: '', email: '', phone: '', interest: 'Buying a Home', message: '', company: '' }) // company = honeypot, stays empty for humans. Its input is NOT named "company": browsers autofill a field by that name, which silently dropped real messages (fixed 2026-12-13)
   const [formStatus, setFormStatus] = useState(null) // null | 'sending' | 'success' | 'error'
 
   const handleSubmit = async (e) => {
@@ -96,7 +96,7 @@ export default function App() {
       const res = await fetch('/api/contact', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify(formData),
+        body: JSON.stringify({ name: formData.name, email: formData.email, phone: formData.phone, interest: formData.interest, message: formData.message, rs_hp_trap: formData.company }),
       })
       if (res.ok) {
         setFormStatus('success')
@@ -465,7 +465,7 @@ export default function App() {
             <form className="contact-form-card" onSubmit={handleSubmit}>
               <h3>Send a message</h3>
               <p className="contact-form-sub">Tell me what you are working on. It comes straight to me.</p>
-              <input type="text" name="company" value={formData.company} onChange={e => setFormData({...formData, company: e.target.value})} tabIndex={-1} autoComplete="off" aria-hidden="true" style={{position:'absolute',left:'-9999px'}} />
+              <input type="text" name="rs_hp_trap" data-1p-ignore data-lpignore="true" data-form-type="other" value={formData.company} onChange={e => setFormData({...formData, company: e.target.value})} tabIndex={-1} autoComplete="off" aria-hidden="true" style={{position:'absolute',left:'-9999px'}} />
               <div className="form-group">
                 <label className="form-label" htmlFor="contact-name">Name *</label>
                 <input id="contact-name" className="form-input" type="text" placeholder="Full name" maxLength={100} value={formData.name} onChange={e => setFormData({...formData, name: e.target.value})} required />

@@ -78,7 +78,12 @@ export default async function handler(req, res) {
   const body = req.body || {}
 
   // Honeypot: humans never see this field. Bots fill it. Pretend success.
-  if (body.company && String(body.company).trim()) {
+  // It is NOT called "company" any more: browsers autofill a field by that
+  // name, which silently dropped real messages (fixed 2026-12-13, same bug
+  // realstack-web hit on 2026-12-07). A "company" value from a page loaded
+  // before the rename is ignored, never treated as a bot.
+  const trap = body.rs_hp_trap
+  if (trap && String(trap).trim()) {
     return res.status(200).json({ ok: true })
   }
 

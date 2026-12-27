@@ -575,7 +575,7 @@ export default function App() {
             </div>
           </div>
           <div className="footer-bottom">
-            <span>&copy; 2026 Chris Granger &middot; Xpert Home Lending</span>
+            <span>&copy; {new Date().getFullYear()} Chris Granger &middot; Xpert Home Lending</span>
             <span style={{fontFamily:'var(--mono)'}}>NMLS #952015 &middot; Xpert NMLS #2179191</span>
           </div>
           <div className="footer-legal">Licensed mortgage broker (NMLS #952015) operating through Xpert Home Lending, Inc. (NMLS #2179191). Licensed in CA, OR, WA, NV, AZ, CO, HI, TX. All loans subject to credit approval. Equal Housing Lender.</div>

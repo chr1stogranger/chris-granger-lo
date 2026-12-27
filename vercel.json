@@ -1,6 +1,28 @@
 {
   "redirects": [
     {
+      "source": "/",
+      "has": [
+        {
+          "type": "host",
+          "value": "chris-granger-lo.vercel.app"
+        }
+      ],
+      "destination": "https://www.chrisgrangermortgage.com/",
+      "permanent": true
+    },
+    {
+      "source": "/:path*/",
+      "has": [
+        {
+          "type": "host",
+          "value": "chris-granger-lo.vercel.app"
+        }
+      ],
+      "destination": "https://www.chrisgrangermortgage.com/:path*/",
+      "permanent": true
+    },
+    {
       "source": "/:path*",
       "has": [
         {
@@ -12,6 +34,28 @@
       "permanent": true
     },
     {
+      "source": "/",
+      "has": [
+        {
+          "type": "host",
+          "value": "christogranger.com"
+        }
+      ],
+      "destination": "https://www.chrisgrangermortgage.com/",
+      "permanent": true
+    },
+    {
+      "source": "/:path*/",
+      "has": [
+        {
+          "type": "host",
+          "value": "christogranger.com"
+        }
+      ],
+      "destination": "https://www.chrisgrangermortgage.com/:path*/",
+      "permanent": true
+    },
+    {
       "source": "/:path*",
       "has": [
         {
@@ -20,6 +64,28 @@
         }
       ],
       "destination": "https://www.chrisgrangermortgage.com/:path*",
+      "permanent": true
+    },
+    {
+      "source": "/",
+      "has": [
+        {
+          "type": "host",
+          "value": "www.christogranger.com"
+        }
+      ],
+      "destination": "https://www.chrisgrangermortgage.com/",
+      "permanent": true
+    },
+    {
+      "source": "/:path*/",
+      "has": [
+        {
+          "type": "host",
+          "value": "www.christogranger.com"
+        }
+      ],
+      "destination": "https://www.chrisgrangermortgage.com/:path*/",
       "permanent": true
     },
     {
